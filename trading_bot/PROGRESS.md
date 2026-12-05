@@ -71,7 +71,7 @@ Only a bug was fixed (below).
 
 - Server cost (US$6/month is about 22-24% of NT$10,000 per year): look at cheaper options at the server step
 - BTC/TWD has about 3x the BTC/USDT volume on MAX: measure real spreads during paper trading
-- Network: this cloud environment allows max-api.maicoin.com and data.binance.vision. Telegram (api.telegram.org) will be needed later
+- Network: max-api.maicoin.com and data.binance.vision were removed from the cloud environment's allowed hosts on 2026-12-05 (your request). Re-running the exam needs data.binance.vision allowed again; Telegram (api.telegram.org) would also be needed
 
 ## How to re-run (copy-paste)
 
