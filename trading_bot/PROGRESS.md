@@ -4,9 +4,9 @@ Read this first in every new session.
 
 ## Status (2026-12-05)
 
-**Exam attempt 1 FAILED all 5 tests. The bot refuses to trade this strategy.**
-Nothing runs, in paper or live. Waiting for your decision on what to do next.
-Full table: `reports/exam_report.md`.
+**Exam attempt 2: design fixed and saved BEFORE running (this commit). Result: pending.**
+Attempt 1 FAILED all 5 tests (`reports/attempt_1/exam_report.md`). The bot refuses to trade
+until an attempt passes. You chose option 1 (redesign), at most 3 attempts in total.
 
 ## Done
 
@@ -20,9 +20,10 @@ Full table: `reports/exam_report.md`.
 - [x] Look-ahead tests: scrambling every future bar changes nothing before it (`tests/test_no_lookahead.py`)
 - [x] Exam (`bot/exam.py`), attempt 1: FAILED
 
-## Next (waiting for your decision)
+## Next
 
-- Your choice: redesign the strategy, stop, or watch-only mode
+- Run exam attempt 2 and show you the table
+- If it fails: at most one more attempt (attempt 3), then stop
 - Not started until a strategy passes: paper broker, failure simulations (stress tests), Telegram alerts, night shift, morning report, server deployment
 
 ## Exam attempts (every attempt is listed, passes and failures)
@@ -30,6 +31,7 @@ Full table: `reports/exam_report.md`.
 | # | Date | Design | Result |
 |---|---|---|---|
 | 1 | 2026-12-05 | 4 regimes as specified; CALM trend breakout, RANGING band mean reversion, NERVOUS half-size breakout | FAILED 5/5. Walk-forward +8.2% over 7.4 years vs buy-and-hold +317%; Sharpe 0.18 vs 0.62; 15% brake hit 2022-10-28 |
+| 2 | 2026-12-05 | Same regimes. RANGING opens no trades. Trades held up to 10 days (was 5). Entries are post-only limit orders at the signal close (maker fee 0.08%, fill only if price trades 0.05% through). Exits unchanged (taker 0.16% + 0.10% slippage). Tuned: CALM breakout_bars, stop_atrs only | pending |
 
 Diagnostic after attempt 1 (NOT a pass, and not used to change the verdict): if you had restarted
 the bot by hand after each brake, it would have made +13.8% over 7.4 years (Sharpe 0.22). The brake
@@ -58,6 +60,11 @@ Only a bug was fixed (below).
 | 2026-12-05 | Test 2 read as: higher Sharpe in most periods AND smaller drawdown in most periods | The plain reading of your sentence; "both in the same period" is also shown |
 | 2026-12-05 | Test 4 wiggles all 21 settings incl. regime thresholds | "Each parameter" |
 | 2026-12-05 | Bug fix: a trade waiting to exit at the next bar was not counted toward the 3-position limit | The kill switch caught it (correctly halted); the order logic was wrong |
+| 2026-12-05 | Option 1 chosen: redesign, at most 3 attempts in total, each design saved before it runs | Your choice. Each retry raises the chance of a lucky pass, so the count is capped and every attempt is shown |
+| 2026-12-05 | Holding limit 5 days -> 10 days (60 bars) | Your OK. In attempt 1 the 26 trades cut at 5 days averaged +3.5% and 69% were winning |
+| 2026-12-05 | RANGING: no new trades | Attempt 1: mean reversion won 23% of trades and lost money |
+| 2026-12-05 | Entries: post-only limit orders (maker fee 0.08% instead of 0.16%) | Attempt 1: average trade +0.09% vs about 0.52% costs per trade. MAX supports post_only orders. Cost: some breakouts that never dip will be missed |
+| 2026-12-05 | NERVOUS unchanged | Not part of the change you approved, even though it lost money in attempt 1 (10 trades) |
 
 ## Open items
 

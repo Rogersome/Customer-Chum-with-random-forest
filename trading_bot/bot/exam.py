@@ -32,11 +32,9 @@ from .backtest import Sim, buy_and_hold, metrics
 from .kill_switch import KillSwitch
 from .market import Market
 
-GRID = {  # the only settings tuned on training data
+GRID = {  # the only settings tuned on training data (attempt 2: RANGING no longer trades)
     "strategies.calm.breakout_bars": [10, 20, 30, 40],
     "strategies.calm.stop_atrs": [2.0, 3.0, 4.0],
-    "strategies.ranging.band_width_sd": [1.5, 2.0, 2.5],
-    "strategies.ranging.stop_atrs": [0.75, 1.0, 1.5],
 }
 MIN_TRAIN_TRADES = 10
 
@@ -44,8 +42,7 @@ MIN_TRAIN_TRADES = 10
 # quantity is the X% / the excess over 1, so 20% stays meaningful.
 WIGGLE = [
     ("strategies.calm.breakout_bars", "int"), ("strategies.calm.stop_atrs", "float"),
-    ("strategies.ranging.band_bars", "int"), ("strategies.ranging.band_width_sd", "float"),
-    ("strategies.ranging.stop_atrs", "float"), ("strategies.nervous.size_multiplier", "float"),
+    ("strategies.nervous.size_multiplier", "float"),
     ("strategies.nervous.stop_multiplier", "float"), ("strategies.nervous.breakout_multiplier", "float"),
     ("regime.bars_that_must_agree_before_switching", "int"), ("regime.atr_bars", "int"),
     ("regime.volatility_lookback_bars", "int"), ("regime.low_volatility_below_percentile", "float"),
@@ -145,8 +142,9 @@ def walk_forward(m: Market, cfg: dict, fold_list: list[dict], equity0: float, ch
 
 
 def random_test(m: Market, cfg: dict, trades: list[dict], span: tuple[int, int], n_random: int, seed: int) -> dict:
-    """Score = sum over trades of (position size share x trade return after costs)."""
-    fee, slip = cfg["costs"]["fee_per_fill"], cfg["costs"]["slippage_per_fill"]
+    """Score = sum over trades of (position size share x trade return after costs).
+    Random trades pay the same costs: maker fee to enter, taker fee + slippage to exit."""
+    entry_fee, fee, slip = cfg["costs"]["entry_fee"], cfg["costs"]["fee_per_fill"], cfg["costs"]["slippage_per_fill"]
     rets = np.array([t["return"] for t in trades])
     fracs = np.array([t["position_fraction"] for t in trades])
     holds = np.array([t["bars_held"] for t in trades])
@@ -158,7 +156,7 @@ def random_test(m: Market, cfg: dict, trades: list[dict], span: tuple[int, int],
         h = rng.permutation(holds)
         f = rng.permutation(fracs)
         entry_i = rng.integers(s, e - h)  # entries anywhere in the test months
-        entry = m.open[entry_i] * (1 + slip) * (1 + fee)
+        entry = m.open[entry_i] * (1 + entry_fee)
         exit_ = m.close[entry_i + h - 1] * (1 - slip) * (1 - fee)
         scores[k] = np.sum(f * (exit_ / entry - 1))
     pct = float(np.mean(scores < score))
@@ -242,7 +240,10 @@ def run(log=print) -> dict:
         "data": {"source": "Binance public archive data.binance.vision, BTCUSDT 4h, SHA-256 verified",
                  "bars": len(m), "first": str(m.index[0]), "last_close": str(m.close_time[-1]),
                  "test_years": years, "filled_bars": int(df["filled"].sum())},
-        "costs": {"fee_per_fill": cfg["costs"]["fee_per_fill"], "slippage_per_fill_ESTIMATE": cfg["costs"]["slippage_per_fill"]},
+        "attempt": int(ec["attempt"]), "max_attempts": int(ec["max_attempts"]),
+        "costs": {"entry_fee": cfg["costs"]["entry_fee"], "fee_per_fill": cfg["costs"]["fee_per_fill"],
+                  "slippage_per_fill_ESTIMATE": cfg["costs"]["slippage_per_fill"],
+                  "entry_must_trade_through": cfg["costs"]["entry_must_trade_through"]},
         "tests": {"1_walk_forward": t1, "2_beat_buy_and_hold": t2, "3_stress": t3, "4_plateau": t4, "5_random": t5},
         "passed": bool(t1 and t2 and t3 and t4 and t5),
         "strategy": sm, "buy_and_hold": bm, "stress": stress["metrics"], "stress_brake_hit": stress["brake_hit"],
@@ -256,12 +257,17 @@ def run(log=print) -> dict:
         "exposure": float(trades["bars_held"].sum() / (span[1] - span[0])) if len(trades) else 0.0,
         "seconds": round(time.time() - t0, 1),
     }
-    settings.REPORTS_DIR.mkdir(exist_ok=True)
-    (settings.REPORTS_DIR / "exam_result.json").write_text(json.dumps(result, indent=2, default=str))
-    base["equity"].to_csv(settings.REPORTS_DIR / "exam_equity.csv", header=["equity_usdt"])
-    trades.to_csv(settings.REPORTS_DIR / "exam_trades.csv", index=False)
+    out = settings.REPORTS_DIR / f"attempt_{int(ec['attempt'])}"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "exam_result.json").write_text(json.dumps(result, indent=2, default=str))
+    base["equity"].to_csv(out / "exam_equity.csv", header=["equity_usdt"])
+    trades.to_csv(out / "exam_trades.csv", index=False)
     from .report import exam_markdown
-    (settings.REPORTS_DIR / "exam_report.md").write_text(exam_markdown(result, cfg))
+    (out / "exam_report.md").write_text(exam_markdown(result, cfg))
+    # The live/paper bot reads only this file: no "passed": true, no trading.
+    (settings.REPORTS_DIR / "exam_gate.json").write_text(json.dumps(
+        {"passed": result["passed"], "attempt": result["attempt"], "run_at": result["run_at"],
+         "report": str(out.relative_to(settings.ROOT) / "exam_report.md")}, indent=2))
     log(f"done in {result['seconds']}s -> PASSED={result['passed']}  {result['tests']}")
     return result
 

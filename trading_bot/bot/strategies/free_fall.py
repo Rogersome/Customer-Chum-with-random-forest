@@ -1,7 +1,7 @@
 """FREE FALL playbook: no new trades. Only manage exits.
 
 ENTRY  Never.
-OPEN TRADES keep their stops, trailing and 5-day limit exactly as before.
+OPEN TRADES keep their stops, trailing and 10-day limit exactly as before.
        Stops are never loosened.
 UNKNOWN regime (signals conflict) is handled the same way: nothing new opens.
 """

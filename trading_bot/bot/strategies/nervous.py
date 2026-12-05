@@ -3,10 +3,10 @@
 ENTRY  Only in an uptrend. The breakout must beat the highest close of the
        previous (CALM breakout_bars x `breakout_multiplier`) bars
        (default 20 x 2 = 40 bars), so entries are rarer.
-       LIMIT buy 0.10% above that close, valid for the next bar only.
+       POST-ONLY LIMIT buy at that close, next bar only, same as CALM.
 STOP   (CALM stop_atrs x `stop_multiplier`) ATRs below the fill price
        (default 3 x 1.5 = 4.5 ATRs), trailing up like CALM.
-EXIT   Stop hit, or 30 bars (5 days) held, or the kill switch fires.
+EXIT   Stop hit, or 60 bars (10 days) held, or the kill switch fires.
 SIZE   Half the normal risk: lose at most 0.5% of equity if the stop is hit,
        and never more than 1/3 of equity in the trade.
 """

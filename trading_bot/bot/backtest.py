@@ -3,19 +3,20 @@
 Timeline for every bar i:
   DURING bar i  (prices: open, high, low, close of bar i)
     1. emergency / time-limit exits fill at the open (market order, slippage charged)
-    2. the entry LIMIT order placed at the previous close fills if price reaches it
+    2. the entry POST-ONLY LIMIT order placed at the previous close fills only if
+       price trades through it (0.05% below); it then pays the maker fee, no slippage
     3. stops are checked (a gap below the stop fills at the open, worse than the stop);
        targets fill as limit orders. If stop and target are both touched in one bar,
        the STOP is assumed to have come first (the worse outcome).
        In the bar a trade opens, only its stop is checked (worst case).
   AT THE CLOSE of bar i
     4. equity is marked to the close; kill switch checks run
-    5. trailing stops move up; trades held 30 bars are told to exit at the next open
+    5. trailing stops move up; trades held 60 bars (10 days) are told to exit at the next open
     6. the regime and playbook may place ONE new entry LIMIT order for bar i+1,
        after the kill switch has checked that order
 
-Costs: fee_per_fill on every fill; slippage_per_fill on every entry, stop,
-time-limit and emergency fill (not on target limit sells).
+Costs: entry_fee (maker) on entries; fee_per_fill (taker) + slippage_per_fill on every
+stop, time-limit and emergency exit; fee_per_fill only on target limit sells.
 `delay` (exam test 3) makes every signal and trailing-stop update one bar late.
 """
 from __future__ import annotations
@@ -79,8 +80,9 @@ class Sim:
     def __post_init__(self):
         c = self.cfg
         self.fee = c["costs"]["fee_per_fill"] * self.fee_mult
+        self.entry_fee = c["costs"]["entry_fee"] * self.fee_mult
         self.slip = c["costs"]["slippage_per_fill"]
-        self.buffer = c["costs"]["entry_limit_above_price"]
+        self.through = c["costs"]["entry_must_trade_through"]
         self.max_bars = int(c["holding"]["max_bars"])
         self.max_share = c["money"]["max_share_of_capital_per_trade"]
         self.min_order = c["broker"]["min_order_usdt"]
@@ -124,16 +126,11 @@ class Sim:
                 self._close_position(pos, o[i] * (1 - self.slip), i, pos.exit_next_open)
             new_pos = None
             if pending is not None:
-                lim = pending.limit
-                px = None
-                if o[i] <= lim:
-                    px = min(lim, o[i] * (1 + self.slip))
-                elif l[i] <= lim:
-                    px = lim
+                px = pending.limit if l[i] <= pending.limit * (1 - self.through) else None
                 if px is not None:
-                    qty = min(pending.qty, self.cash / (px * (1 + self.fee)))
+                    qty = min(pending.qty, self.cash / (px * (1 + self.entry_fee)))
                     if qty * px >= self.min_order:
-                        fee = qty * px * self.fee
+                        fee = qty * px * self.entry_fee
                         self.cash -= qty * px + fee
                         plan = pending.plan
                         equity_now = self.cash + qty * px + sum(p.qty * px for p in self.positions)
@@ -168,7 +165,7 @@ class Sim:
             j = i - self.delay
             for pos in self.positions:
                 if i - pos.entry_i + 1 >= self.max_bars + self.delay:
-                    pos.exit_next_open = "5-day limit"
+                    pos.exit_next_open = "10-day limit"
                 if pos.trailing_mult is not None and j >= pos.entry_i:
                     pos.stop = max(pos.stop, c[j] - pos.trailing_mult * m.f_atr[j])
             if (not emergency and ks.allows_trading(day, age) and j >= 0
@@ -177,10 +174,10 @@ class Sim:
                 if len(self.positions) < self.max_open and not below_entry:
                     plan = PLAYBOOK[m.regime[j]](m, j, self.cfg)
                     if plan is not None and plan.stop_distance > 0:
-                        lim = c[i] * (1 + self.buffer)
+                        lim = c[i]
                         qty = min(plan.risk_fraction * equity / plan.stop_distance,
                                   self.max_share * equity / lim,
-                                  self.cash / (lim * (1 + self.fee)))
+                                  self.cash / (lim * (1 + self.entry_fee)))
                         if qty * lim >= self.min_order:
                             fails = ks.order_failures(lim, lim - plan.stop_distance, equity, len(self.positions), age)
                             if fails:

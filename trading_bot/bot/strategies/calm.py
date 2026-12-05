@@ -2,12 +2,13 @@
 
 ENTRY  Only in an UPtrend (spot only: the bot cannot profit from a downtrend).
        When a bar closes above the highest close of the previous
-       `breakout_bars` bars (default 20, about 3 days), place a LIMIT buy
-       0.10% above that close, valid for the next bar only.
+       `breakout_bars` bars (default 20, about 3 days), place a POST-ONLY
+       LIMIT buy at that close. It waits in the order book for the next bar
+       only, and fills only if the price dips 0.05% below it. Otherwise cancelled.
 STOP   `stop_atrs` ATRs (default 3) below the fill price.
 TRAIL  After every bar, the stop moves up to (close - `stop_atrs` ATRs)
        if that is higher. It never moves down.
-EXIT   Stop hit, or 30 bars (5 days) held, or the kill switch fires.
+EXIT   Stop hit, or 60 bars (10 days) held, or the kill switch fires.
 SIZE   Lose at most 1% of equity if the stop is hit,
        and never more than 1/3 of equity in the trade.
 """

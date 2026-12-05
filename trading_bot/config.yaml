@@ -24,19 +24,22 @@ money:
   note_server_cost: US$6/month is roughly 22-24% of capital per year (estimate); look at cheaper options at the server step
 
 holding:
-  max_bars: 30              # 5 days; any trade still open after 30 bars is closed
+  max_bars: 60              # 10 days (changed from 5 days with your OK on 2026-12-05, exam attempt 2)
 
 never:                      # enforced in code, not just written here
   - borrow, use leverage, trade futures, or sell short
   - add to a losing trade (no new trade while any open trade is below its entry price)
   - trade anything except BTC
   - put more than max_share_of_capital_per_trade into one trade
-  - use market orders to enter (entries are limit orders; stop and emergency exits may be market orders)
+  - use market orders to enter (entries are post-only limit orders; stop and emergency exits may be market orders)
 
 costs:                      # charged on every simulated fill, in the exam and in paper trading
-  fee_per_fill: 0.16%       # MAX starter-level taker fee, read from MAX's public API on 2026-12-05
-  slippage_per_fill: 0.10%  # ESTIMATE: about two-thirds of the BTC/USDT bid-ask gap seen on MAX on 2026-12-05
-  entry_limit_above_price: 0.10%   # entry limit orders are placed this far above the last price
+  entry_fee: 0.08%          # entries wait in the order book (post-only): MAX starter-level maker fee
+  fee_per_fill: 0.16%       # every exit (stop, time limit, emergency): MAX starter-level taker fee
+  slippage_per_fill: 0.10%  # ESTIMATE, on every exit: about two-thirds of the BTC/USDT bid-ask gap seen on MAX on 2026-12-05
+  entry_must_trade_through: 0.05%  # a waiting buy order only counts as filled if price trades 0.05% BELOW it
+                                   # (other orders at the same price may be ahead in line)
+  # fees read from MAX's public API on 2026-12-05
 
 regime:                     # how every bar is sorted, using only bars that have already closed
   bars_that_must_agree_before_switching: 3
@@ -58,9 +61,7 @@ strategies:                 # current settings; the exam re-tunes these on past 
     breakout_bars: 20       # buy when the close beats the highest close of the previous 20 bars
     stop_atrs: 3.0          # stop sits 3 ATRs below the price and trails up behind it
   ranging:
-    band_bars: 20           # the band is the 20-bar average plus/minus band_width_sd standard deviations
-    band_width_sd: 2.0
-    stop_atrs: 1.0          # tight stop: 1 ATR below the entry
+    new_trades: no          # attempt 2: mean reversion removed (it lost money in attempt 1)
   nervous:
     size_multiplier: 0.5    # half size
     stop_multiplier: 1.5    # stop 1.5x wider than CALM
@@ -88,6 +89,8 @@ exam:
   random_strategies: 1000   # test 5
   must_rank_in_top: 5%
   random_seed: 7
+  attempt: 2                # attempt 1 failed all 5 tests (reports/attempt_1); at most 3 attempts in total
+  max_attempts: 3
 
 schedule:
   time_zone: Asia/Taipei    # Taiwan time

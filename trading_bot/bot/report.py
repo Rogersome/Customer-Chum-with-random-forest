@@ -22,12 +22,13 @@ def exam_markdown(r: dict, cfg: dict) -> str:
                if r["passed"] else
                "FAILED: the bot REFUSES TO TRADE this strategy. Nothing below is a reason to override that.")
     lines = [
-        "# Exam report",
+        f"# Exam report: attempt {r['attempt']} of at most {r['max_attempts']}",
         "",
         f"Run at {r['run_at']} UTC. Data: {r['data']['source']}; {r['data']['bars']} bars "
         f"({r['data']['first'][:10]} to {r['data']['last_close'][:10]}), {r['data']['filled_bars']} missing bars treated as stale data.",
-        f"Costs on every fill: fee {r['costs']['fee_per_fill']:.2%} (MAX starter level) + slippage "
-        f"{r['costs']['slippage_per_fill_ESTIMATE']:.2%} (ESTIMATE).",
+        f"Costs: entries wait in the order book and pay the maker fee {r['costs']['entry_fee']:.2%}, and only fill if price trades "
+        f"{r['costs']['entry_must_trade_through']:.2%} through them; every exit pays the taker fee {r['costs']['fee_per_fill']:.2%} "
+        f"+ slippage {r['costs']['slippage_per_fill_ESTIMATE']:.2%} (ESTIMATE). Fees are MAX's starter level.",
         "Only unseen test months count. Settings were tuned on the 18 months before each test period.",
         "",
         f"## Verdict: {verdict}",
