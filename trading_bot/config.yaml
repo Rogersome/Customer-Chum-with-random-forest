@@ -1,6 +1,6 @@
 # Trading bot settings, in plain English.
 # Only changed when you ask. Claude edits this file for you.
-# STATUS: DRAFT. 1 of 5 intake answers in. Nothing gets built until you confirm.
+# STATUS: DRAFT. 2 of 5 intake answers in. Nothing gets built until you confirm.
 
 market:
   symbol: BTC/USDT        # Bitcoin priced in USDT (a US-dollar stablecoin)
@@ -8,7 +8,10 @@ market:
   type: spot              # spot only: no leverage, no futures, no funding fees
 
 broker:
-  exchange: NOT ANSWERED YET        # question 2
+  exchange: MAX (MaiCoin)           # Taiwan-based; operator completed FSC anti-money-laundering registration in 2025
+  account_needed_now: no            # paper mode uses MAX's public prices; account + trade-only key only before real money
+  check_before_depositing: MAX is still on the FSC/SFB registered-provider list
+  to_check_at_build: current MAX fees, BTC/USDT history length, and whether BTC/TWD is the deeper market
   mode: paper                       # stays paper until 30 paper days AND you type "go live"
 
 money:
