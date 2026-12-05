@@ -4,10 +4,9 @@ Read this first in every new session.
 
 ## Status (2026-12-05)
 
-**Exam attempt 2 FAILED 3 of 5 tests (`reports/attempt_2/exam_report.md`). The bot refuses to trade.**
-Attempt 1 failed all 5 (`reports/attempt_1/exam_report.md`). One attempt left (max 3).
-`reports/exam_gate.json` says passed=false, which is the only file the bot will read to decide whether it may trade.
-Waiting for your decision.
+**STOPPED by your decision on 2026-12-05. No trading, paper or live. Nothing is running.**
+Attempt 1 failed all 5 tests (`reports/attempt_1/exam_report.md`); attempt 2 failed 3 of 5
+(`reports/attempt_2/exam_report.md`). Attempt 3 was not used. `reports/exam_gate.json` says passed=false.
 
 ## Done
 
@@ -23,7 +22,8 @@ Waiting for your decision.
 
 ## Next
 
-- Your choice: stop, watch-only mode, or the last attempt (3)
+- Nothing. To restart later, read this file first, then decide whether to use attempt 3 (the last one).
+  If you do, write the design down and save it before running the exam, as with attempts 1 and 2.
 - Not started until a strategy passes: paper broker, failure simulations (stress tests), Telegram alerts, night shift, morning report, server deployment
 
 ## Exam attempts (every attempt is listed, passes and failures)
@@ -65,6 +65,7 @@ Only a bug was fixed (below).
 | 2026-12-05 | RANGING: no new trades | Attempt 1: mean reversion won 23% of trades and lost money |
 | 2026-12-05 | Entries: post-only limit orders (maker fee 0.08% instead of 0.16%) | Attempt 1: average trade +0.09% vs about 0.52% costs per trade. MAX supports post_only orders. Cost: some breakouts that never dip will be missed |
 | 2026-12-05 | NERVOUS unchanged | Not part of the change you approved, even though it lost money in attempt 1 (10 trades) |
+| 2026-12-05 | Stop the strategy search after attempt 2; attempt 3 not used | Your choice (recommended). Two attempts showed this style (short trend trades, small risk, spot only) does not beat buy-and-hold per period under your exam; a third tweak was more likely to give a lucky pass than a real edge |
 
 ## Open items
 

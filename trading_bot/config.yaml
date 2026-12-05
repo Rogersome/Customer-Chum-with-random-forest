@@ -1,7 +1,7 @@
 # Trading bot settings, in plain English.
 # Only changed when you ask, or when you reply "apply N" to a night-shift proposal.
 # Every change is logged in PROGRESS.md with the date and the reason.
-# STATUS: CONFIRMED on 2026-12-05. Simulated (paper) trading only.
+# STATUS: STOPPED on 2026-12-05 by your decision after exam attempt 2 failed. No trading.
 
 market:
   symbol: BTC/USDT          # Bitcoin priced in USDT (a US-dollar stablecoin)
