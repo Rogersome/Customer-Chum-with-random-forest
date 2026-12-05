@@ -1,6 +1,6 @@
 # Trading bot settings, in plain English.
 # Only changed when you ask. Claude edits this file for you.
-# STATUS: DRAFT. 2 of 5 intake answers in. Nothing gets built until you confirm.
+# STATUS: DRAFT. 3 of 5 intake answers in. Nothing gets built until you confirm.
 
 market:
   symbol: BTC/USDT        # Bitcoin priced in USDT (a US-dollar stablecoin)
@@ -15,8 +15,11 @@ broker:
   mode: paper                       # stays paper until 30 paper days AND you type "go live"
 
 money:
-  capital: NOT ANSWERED YET               # question 3
-  max_risk_per_trade: NOT ANSWERED YET    # question 3
+  capital: NT$10,000                      # paper trading uses the same amount
+  max_risk_per_trade: 1%                  # about NT$100 lost if a trade hits its stop (not the amount bought)
+  note_server_cost: US$6/month is roughly 22-24% of capital per year (estimate); look at cheaper options at the server step
+  note_currency: capital is in TWD but the pair is BTC/USDT, so converting TWD to USDT adds a cost; one more reason to check BTC/TWD
+  to_check_at_build: MAX minimum order size (a typical position here is only about NT$1,000-3,000)
 
 holding_time: NOT ANSWERED YET            # question 4
 never_trade: NOT ANSWERED YET             # question 5
