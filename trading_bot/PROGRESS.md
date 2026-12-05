@@ -1,0 +1,75 @@
+# PROGRESS
+
+Read this first in every new session.
+
+## Status (2026-12-05)
+
+**Exam attempt 1 FAILED all 5 tests. The bot refuses to trade this strategy.**
+Nothing runs, in paper or live. Waiting for your decision on what to do next.
+Full table: `reports/exam_report.md`.
+
+## Done
+
+- [x] Intake: 5 answers + confirmation saved in `config.yaml`
+- [x] Data: 20,381 real BTC/USDT 4h bars, 2017-08-17 to 2026-12-05, from Binance's public archive, SHA-256 verified (`bot/history.py`)
+- [x] MAX facts read from MAX's public API: fees 0.08% maker / 0.16% taker (starter level), minimum order 8 USDT
+- [x] Regime detector (`bot/regime.py`) with 3-bar confirmation
+- [x] One playbook file per regime (`bot/strategies/`)
+- [x] Kill switch (`bot/kill_switch.py`), plain code, 10 unit tests
+- [x] Simulator (`bot/backtest.py`) with fees, slippage, limit entries and worst-case stop fills
+- [x] Look-ahead tests: scrambling every future bar changes nothing before it (`tests/test_no_lookahead.py`)
+- [x] Exam (`bot/exam.py`), attempt 1: FAILED
+
+## Next (waiting for your decision)
+
+- Your choice: redesign the strategy, stop, or watch-only mode
+- Not started until a strategy passes: paper broker, failure simulations (stress tests), Telegram alerts, night shift, morning report, server deployment
+
+## Exam attempts (every attempt is listed, passes and failures)
+
+| # | Date | Design | Result |
+|---|---|---|---|
+| 1 | 2026-12-05 | 4 regimes as specified; CALM trend breakout, RANGING band mean reversion, NERVOUS half-size breakout | FAILED 5/5. Walk-forward +8.2% over 7.4 years vs buy-and-hold +317%; Sharpe 0.18 vs 0.62; 15% brake hit 2022-10-28 |
+
+Diagnostic after attempt 1 (NOT a pass, and not used to change the verdict): if you had restarted
+the bot by hand after each brake, it would have made +13.8% over 7.4 years (Sharpe 0.22). The brake
+would have fired twice (2022-10-28, 2025-06-12), double fees would have turned it into a loss (-1.0%),
+and it would still have beaten only 90.7% of random strategies. So the failure is the strategy, not the brake.
+
+Transparency: before the exam I ran one untuned full-period simulation to check the code worked.
+Its result (Sharpe 0.48, brake hit June 2025) was seen. No rule or setting was changed because of it.
+Only a bug was fixed (below).
+
+## Decisions and reasons
+
+| Date | Decision | Reason |
+|---|---|---|
+| 2026-12-05 | Market BTC/USDT spot, 4h bars | Trades 24/7, deep history incl. March 2020 and 2022, 4h balances fees vs noise |
+| 2026-12-05 | Exchange MAX | Taiwan-registered (FSC AML registration 2025), TWD deposits, has an API. BitoPro runner-up (hot-wallet hack May 2025, slow disclosure) |
+| 2026-12-05 | NT$10,000, 1% risk per trade | Your answer. 1% lines up the 3-loss and 3%-day limits |
+| 2026-12-05 | Hold 1-5 days, hard cap 30 bars | Your answer |
+| 2026-12-05 | Never: leverage/short, add to a loser, non-BTC, >1/3 capital per trade, market entries | Your answer (A-D) |
+| 2026-12-05 | Taiwan time; 10-minute no-price warning step; market orders allowed for emergency exits | Confirmed by you |
+| 2026-12-05 | Exam history from Binance public archive, not MAX | MAX's own BTC/USDT history starts June 2018 and is thin early on; Binance archive is deep and checksum-verified. MAX costs used |
+| 2026-12-05 | Fee 0.16% on every fill; slippage 0.10% per fill (ESTIMATE) | Taker fee from MAX API; slippage from one look at MAX's bid-ask gap. To be measured during paper trading |
+| 2026-12-05 | Regime thresholds fixed in advance; only 4 strategy settings tuned | Fewer knobs means less chance of fitting noise |
+| 2026-12-05 | While raw and confirmed regime disagree, no new entries | Your rule: conflicting signals -> nothing new opens |
+| 2026-12-05 | Kill switch pause lengths: 15% brake and bug-type breaches until restart by hand; daily loss and 3-loss streak until Taiwan midnight; stale data until fresh | Your prompt fixes the 15% case; the rest is the mildest reading that still closes everything |
+| 2026-12-05 | Test 2 read as: higher Sharpe in most periods AND smaller drawdown in most periods | The plain reading of your sentence; "both in the same period" is also shown |
+| 2026-12-05 | Test 4 wiggles all 21 settings incl. regime thresholds | "Each parameter" |
+| 2026-12-05 | Bug fix: a trade waiting to exit at the next bar was not counted toward the 3-position limit | The kill switch caught it (correctly halted); the order logic was wrong |
+
+## Open items
+
+- Server cost (US$6/month is about 22-24% of NT$10,000 per year): look at cheaper options at the server step
+- BTC/TWD has about 3x the BTC/USDT volume on MAX: measure real spreads during paper trading
+- Network: this cloud environment allows max-api.maicoin.com and data.binance.vision. Telegram (api.telegram.org) will be needed later
+
+## How to re-run (copy-paste)
+
+```
+cd trading_bot
+pip install -r requirements.txt
+python -m pytest -q tests      # look-ahead + kill switch tests
+python -m bot.exam             # downloads data if needed, writes reports/exam_report.md
+```

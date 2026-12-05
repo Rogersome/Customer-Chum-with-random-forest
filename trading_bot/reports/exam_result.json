@@ -1,0 +1,744 @@
+{
+  "run_at": "2026-12-05T19:22:42+00:00",
+  "data": {
+    "source": "Binance public archive data.binance.vision, BTCUSDT 4h, SHA-256 verified",
+    "bars": 20381,
+    "first": "2017-08-17 04:00:00+00:00",
+    "last_close": "2026-12-05 00:00:00+00:00",
+    "test_years": 7.430527036276523,
+    "filled_bars": 17
+  },
+  "costs": {
+    "fee_per_fill": 0.0016,
+    "slippage_per_fill_ESTIMATE": 0.001
+  },
+  "tests": {
+    "1_walk_forward": false,
+    "2_beat_buy_and_hold": false,
+    "3_stress": false,
+    "4_plateau": false,
+    "5_random": false
+  },
+  "passed": false,
+  "strategy": {
+    "total_return": 0.08189361815779783,
+    "cagr": 0.010650136468166593,
+    "sharpe": 0.17938449340380694,
+    "max_drawdown": 0.1519388885867774,
+    "years": 7.430070727812001
+  },
+  "buy_and_hold": {
+    "total_return": 3.1702226754249763,
+    "cagr": 0.21189816944803752,
+    "sharpe": 0.6207976067847396,
+    "max_drawdown": 0.7704339319608702,
+    "years": 7.430070727812001
+  },
+  "stress": {
+    "total_return": -0.02482396158837985,
+    "cagr": -0.003377464216643644,
+    "sharpe": -0.017202200366895404,
+    "max_drawdown": 0.1502756667395575,
+    "years": 7.430070727812001
+  },
+  "stress_brake_hit": true,
+  "brake_hit": true,
+  "kill_switch_events": [
+    {
+      "time": "2019-09-09 08:00:00+00:00",
+      "reasons": [
+        "3 losing trades in a row today"
+      ],
+      "off_until": [
+        "Taiwan midnight"
+      ]
+    },
+    {
+      "time": "2020-10-28 12:00:00+00:00",
+      "reasons": [
+        "3 losing trades in a row today"
+      ],
+      "off_until": [
+        "Taiwan midnight"
+      ]
+    },
+    {
+      "time": "2021-07-27 00:00:00+00:00",
+      "reasons": [
+        "today's loss 3.1% reached the 3% limit"
+      ],
+      "off_until": [
+        "Taiwan midnight"
+      ]
+    },
+    {
+      "time": "2021-10-12 20:00:00+00:00",
+      "reasons": [
+        "3 losing trades in a row today"
+      ],
+      "off_until": [
+        "Taiwan midnight"
+      ]
+    },
+    {
+      "time": "2021-10-21 04:00:00+00:00",
+      "reasons": [
+        "today's loss 3.2% reached the 3% limit"
+      ],
+      "off_until": [
+        "Taiwan midnight"
+      ]
+    },
+    {
+      "time": "2022-10-28 00:00:00+00:00",
+      "reasons": [
+        "drawdown from peak 15.1% reached the 15% brake"
+      ],
+      "off_until": [
+        "manual restart"
+      ]
+    }
+  ],
+  "sharpe_wins": 5,
+  "dd_wins": 15,
+  "both_wins": 5,
+  "periods": 15,
+  "per_fold": [
+    {
+      "period": "2019-07..2019-12",
+      "trades": 7,
+      "strategy_return": -0.047709264912924376,
+      "strategy_sharpe": -2.573171230174734,
+      "strategy_max_dd": 0.05039886218869205,
+      "bh_return": -0.3405338175626802,
+      "bh_sharpe": -0.8065493597850244,
+      "bh_max_dd": 0.4899674099842485,
+      "train_sharpe": 0.4022425840220142
+    },
+    {
+      "period": "2020-01..2020-06",
+      "trades": 16,
+      "strategy_return": 0.053385493082587665,
+      "strategy_sharpe": 0.9958373402639489,
+      "strategy_max_dd": 0.06109166402783617,
+      "bh_return": 0.26349542870418885,
+      "bh_sharpe": 0.9862084846215257,
+      "bh_max_dd": 0.5601440883875703,
+      "train_sharpe": 0.4998077796278776
+    },
+    {
+      "period": "2020-07..2020-12",
+      "trades": 21,
+      "strategy_return": 0.15037648813794657,
+      "strategy_sharpe": 2.0469879567758005,
+      "strategy_max_dd": 0.06077743945542258,
+      "bh_return": 2.148759629680252,
+      "bh_sharpe": 4.525475558872781,
+      "bh_max_dd": 0.19843658802645403,
+      "train_sharpe": 1.000578154967494
+    },
+    {
+      "period": "2021-01..2021-06",
+      "trades": 5,
+      "strategy_return": -0.010023452295618962,
+      "strategy_sharpe": -0.26307016098883695,
+      "strategy_max_dd": 0.03437307008650792,
+      "bh_return": 0.2053548904392859,
+      "bh_sharpe": 0.8733402144200948,
+      "bh_max_dd": 0.5237979569752296,
+      "train_sharpe": 1.2862478898391643
+    },
+    {
+      "period": "2021-07..2021-12",
+      "trades": 33,
+      "strategy_return": -0.011038037707534976,
+      "strategy_sharpe": -0.034450468860009645,
+      "strategy_max_dd": 0.14345728020022464,
+      "bh_return": 0.31194822596723126,
+      "bh_sharpe": 1.13311062801095,
+      "bh_max_dd": 0.33233639947437577,
+      "train_sharpe": 1.3870938825805512
+    },
+    {
+      "period": "2022-01..2022-06",
+      "trades": 19,
+      "strategy_return": 0.015303288316950603,
+      "strategy_sharpe": 0.39230664043984464,
+      "strategy_max_dd": 0.048609691805057254,
+      "bh_return": -0.5707464863514728,
+      "bh_sharpe": -2.0131469284150647,
+      "bh_max_dd": 0.6232485088501444,
+      "train_sharpe": 1.372907261736318
+    },
+    {
+      "period": "2022-07..2022-12",
+      "trades": 10,
+      "strategy_return": -0.056835636814425605,
+      "strategy_sharpe": -2.1652476650061643,
+      "strategy_max_dd": 0.05795087661629128,
+      "bh_return": -0.17478540592155156,
+      "bh_sharpe": -0.4072418614602261,
+      "bh_max_dd": 0.3678777099317663,
+      "train_sharpe": 0.8637564156351023
+    },
+    {
+      "period": "2023-01..2023-06",
+      "trades": 0,
+      "strategy_return": 0.0,
+      "strategy_sharpe": 0.0,
+      "strategy_max_dd": 0.0,
+      "bh_return": 0.8325703213912081,
+      "bh_sharpe": 2.6425483632360813,
+      "bh_max_dd": 0.21185976603209788,
+      "train_sharpe": 0.32035050295941214
+    },
+    {
+      "period": "2023-07..2023-12",
+      "trades": 0,
+      "strategy_return": 0.0,
+      "strategy_sharpe": 0.0,
+      "strategy_max_dd": 0.0,
+      "bh_return": 0.38042431509987584,
+      "bh_sharpe": 1.917309399921584,
+      "bh_max_dd": 0.2083575244075414,
+      "train_sharpe": 1.2472725641188382
+    },
+    {
+      "period": "2024-01..2024-06",
+      "trades": 0,
+      "strategy_return": 0.0,
+      "strategy_sharpe": 0.0,
+      "strategy_max_dd": 0.0,
+      "bh_return": 0.4768485200234409,
+      "bh_sharpe": 1.7732334121762872,
+      "bh_max_dd": 0.22445004201815866,
+      "train_sharpe": 1.3952978597485104
+    },
+    {
+      "period": "2024-07..2024-12",
+      "trades": 0,
+      "strategy_return": 0.0,
+      "strategy_sharpe": 0.0,
+      "strategy_max_dd": 0.0,
+      "bh_return": 0.48299644126713503,
+      "bh_sharpe": 1.7475129825125442,
+      "bh_max_dd": 0.2621444003816613,
+      "train_sharpe": 1.9143458667432252
+    },
+    {
+      "period": "2025-01..2025-06",
+      "trades": 0,
+      "strategy_return": 0.0,
+      "strategy_sharpe": 0.0,
+      "strategy_max_dd": 0.0,
+      "bh_return": 0.1390824992612789,
+      "bh_sharpe": 0.7914134642566522,
+      "bh_max_dd": 0.3064126773306416,
+      "train_sharpe": 0.925671180928178
+    },
+    {
+      "period": "2025-07..2025-12",
+      "trades": 0,
+      "strategy_return": 0.0,
+      "strategy_sharpe": 0.0,
+      "strategy_max_dd": 0.0,
+      "bh_return": -0.1862205132731921,
+      "bh_sharpe": -0.8659768304913447,
+      "bh_max_dd": 0.3436797035279494,
+      "train_sharpe": -0.26953351363235284
+    },
+    {
+      "period": "2026-01..2026-06",
+      "trades": 0,
+      "strategy_return": 0.0,
+      "strategy_sharpe": 0.0,
+      "strategy_max_dd": 0.0,
+      "bh_return": -0.3346053211596923,
+      "bh_sharpe": -1.6614106311607664,
+      "bh_max_dd": 0.3997785692269826,
+      "train_sharpe": 0.032539133366399395
+    },
+    {
+      "period": "2026-07..2026-12",
+      "trades": 0,
+      "strategy_return": 0.0,
+      "strategy_sharpe": 0.0,
+      "strategy_max_dd": 0.0,
+      "bh_return": -0.22790212623089767,
+      "bh_sharpe": -1.0233679362383605,
+      "bh_max_dd": 0.47659125900027766,
+      "train_sharpe": -0.5092902862959491
+    }
+  ],
+  "picks": [
+    {
+      "strategies.calm.breakout_bars": 20,
+      "strategies.calm.stop_atrs": 4.0,
+      "strategies.ranging.band_width_sd": 2.0,
+      "strategies.ranging.stop_atrs": 1.0
+    },
+    {
+      "strategies.calm.breakout_bars": 20,
+      "strategies.calm.stop_atrs": 4.0,
+      "strategies.ranging.band_width_sd": 2.5,
+      "strategies.ranging.stop_atrs": 0.75
+    },
+    {
+      "strategies.calm.breakout_bars": 20,
+      "strategies.calm.stop_atrs": 2.0,
+      "strategies.ranging.band_width_sd": 2.5,
+      "strategies.ranging.stop_atrs": 0.75
+    },
+    {
+      "strategies.calm.breakout_bars": 20,
+      "strategies.calm.stop_atrs": 2.0,
+      "strategies.ranging.band_width_sd": 2.5,
+      "strategies.ranging.stop_atrs": 0.75
+    },
+    {
+      "strategies.calm.breakout_bars": 20,
+      "strategies.calm.stop_atrs": 2.0,
+      "strategies.ranging.band_width_sd": 2.5,
+      "strategies.ranging.stop_atrs": 0.75
+    },
+    {
+      "strategies.calm.breakout_bars": 30,
+      "strategies.calm.stop_atrs": 4.0,
+      "strategies.ranging.band_width_sd": 1.5,
+      "strategies.ranging.stop_atrs": 1.0
+    },
+    {
+      "strategies.calm.breakout_bars": 30,
+      "strategies.calm.stop_atrs": 4.0,
+      "strategies.ranging.band_width_sd": 2.0,
+      "strategies.ranging.stop_atrs": 1.0
+    },
+    {
+      "strategies.calm.breakout_bars": 30,
+      "strategies.calm.stop_atrs": 4.0,
+      "strategies.ranging.band_width_sd": 2.0,
+      "strategies.ranging.stop_atrs": 1.0
+    },
+    {
+      "strategies.calm.breakout_bars": 40,
+      "strategies.calm.stop_atrs": 4.0,
+      "strategies.ranging.band_width_sd": 2.5,
+      "strategies.ranging.stop_atrs": 0.75
+    },
+    {
+      "strategies.calm.breakout_bars": 40,
+      "strategies.calm.stop_atrs": 3.0,
+      "strategies.ranging.band_width_sd": 2.5,
+      "strategies.ranging.stop_atrs": 0.75
+    },
+    {
+      "strategies.calm.breakout_bars": 40,
+      "strategies.calm.stop_atrs": 2.0,
+      "strategies.ranging.band_width_sd": 2.5,
+      "strategies.ranging.stop_atrs": 0.75
+    },
+    {
+      "strategies.calm.breakout_bars": 40,
+      "strategies.calm.stop_atrs": 3.0,
+      "strategies.ranging.band_width_sd": 2.5,
+      "strategies.ranging.stop_atrs": 0.75
+    },
+    {
+      "strategies.calm.breakout_bars": 20,
+      "strategies.calm.stop_atrs": 3.0,
+      "strategies.ranging.band_width_sd": 2.5,
+      "strategies.ranging.stop_atrs": 1.5
+    },
+    {
+      "strategies.calm.breakout_bars": 10,
+      "strategies.calm.stop_atrs": 3.0,
+      "strategies.ranging.band_width_sd": 2.5,
+      "strategies.ranging.stop_atrs": 0.75
+    },
+    {
+      "strategies.calm.breakout_bars": 10,
+      "strategies.calm.stop_atrs": 4.0,
+      "strategies.ranging.band_width_sd": 2.5,
+      "strategies.ranging.stop_atrs": 0.75
+    }
+  ],
+  "plateau": [
+    {
+      "setting": "strategies.calm.breakout_bars",
+      "value": "x0.8 of tuned",
+      "return": 0.07248113890996688,
+      "sharpe": 0.1634099524709117,
+      "max_dd": 0.15193888858677762,
+      "ok": true
+    },
+    {
+      "setting": "strategies.calm.breakout_bars",
+      "value": "x1.2 of tuned",
+      "return": 0.08189361815779783,
+      "sharpe": 0.17938449340380694,
+      "max_dd": 0.1519388885867774,
+      "ok": true
+    },
+    {
+      "setting": "strategies.calm.stop_atrs",
+      "value": "x0.8 of tuned",
+      "return": 0.05605572614084142,
+      "sharpe": 0.13210083595170005,
+      "max_dd": 0.1594537003331744,
+      "ok": true
+    },
+    {
+      "setting": "strategies.calm.stop_atrs",
+      "value": "x1.2 of tuned",
+      "return": 0.12161446765009787,
+      "sharpe": 0.2523082772633393,
+      "max_dd": 0.15515591917748905,
+      "ok": true
+    },
+    {
+      "setting": "strategies.ranging.band_bars",
+      "value": 16,
+      "return": 0.07262685487623144,
+      "sharpe": 0.16392789608156993,
+      "max_dd": 0.15175360757092649,
+      "ok": true
+    },
+    {
+      "setting": "strategies.ranging.band_bars",
+      "value": 24,
+      "return": 0.0713849773059092,
+      "sharpe": 0.16216866982846465,
+      "max_dd": 0.15260292630936556,
+      "ok": true
+    },
+    {
+      "setting": "strategies.ranging.band_width_sd",
+      "value": "x0.8 of tuned",
+      "return": 0.07910730141003608,
+      "sharpe": 0.17362148900664665,
+      "max_dd": 0.15214730798755294,
+      "ok": true
+    },
+    {
+      "setting": "strategies.ranging.band_width_sd",
+      "value": "x1.2 of tuned",
+      "return": 0.08065094224744396,
+      "sharpe": 0.17804309621500625,
+      "max_dd": 0.15047742523848762,
+      "ok": true
+    },
+    {
+      "setting": "strategies.ranging.stop_atrs",
+      "value": "x0.8 of tuned",
+      "return": 0.07918397323556903,
+      "sharpe": 0.17502311854483643,
+      "max_dd": 0.1519914293720258,
+      "ok": true
+    },
+    {
+      "setting": "strategies.ranging.stop_atrs",
+      "value": "x1.2 of tuned",
+      "return": 0.0940001167508675,
+      "sharpe": 0.20012520175686715,
+      "max_dd": 0.15275846827082917,
+      "ok": true
+    },
+    {
+      "setting": "strategies.nervous.size_multiplier",
+      "value": 0.4,
+      "return": 0.08597269132557028,
+      "sharpe": 0.18639294918565835,
+      "max_dd": 0.15086985144616294,
+      "ok": true
+    },
+    {
+      "setting": "strategies.nervous.size_multiplier",
+      "value": 0.6,
+      "return": 0.07824137564142553,
+      "sharpe": 0.17308109760546656,
+      "max_dd": 0.15268067797387264,
+      "ok": true
+    },
+    {
+      "setting": "strategies.nervous.stop_multiplier",
+      "value": 1.2000000000000002,
+      "return": 0.08253746578575316,
+      "sharpe": 0.18026592517850637,
+      "max_dd": 0.15286616213398585,
+      "ok": true
+    },
+    {
+      "setting": "strategies.nervous.stop_multiplier",
+      "value": 1.7999999999999998,
+      "return": 0.0818962578016369,
+      "sharpe": 0.1794933225408618,
+      "max_dd": 0.1509798264056954,
+      "ok": true
+    },
+    {
+      "setting": "strategies.nervous.breakout_multiplier",
+      "value": 1.6,
+      "return": 0.08189361815779783,
+      "sharpe": 0.17938449340380694,
+      "max_dd": 0.1519388885867774,
+      "ok": true
+    },
+    {
+      "setting": "strategies.nervous.breakout_multiplier",
+      "value": 2.4,
+      "return": 0.08189361815779783,
+      "sharpe": 0.17938449340380694,
+      "max_dd": 0.1519388885867774,
+      "ok": true
+    },
+    {
+      "setting": "regime.bars_that_must_agree_before_switching",
+      "value": 2,
+      "return": 0.15342432360255498,
+      "sharpe": 0.27095338314044254,
+      "max_dd": 0.15202607025199055,
+      "ok": true
+    },
+    {
+      "setting": "regime.bars_that_must_agree_before_switching",
+      "value": 4,
+      "return": 0.07746400656743346,
+      "sharpe": 0.17436317998272025,
+      "max_dd": 0.15085514253252108,
+      "ok": true
+    },
+    {
+      "setting": "regime.atr_bars",
+      "value": 11,
+      "return": 0.07707170558764975,
+      "sharpe": 0.1894587254279147,
+      "max_dd": 0.15443827436087365,
+      "ok": true
+    },
+    {
+      "setting": "regime.atr_bars",
+      "value": 17,
+      "return": 0.15372276751155733,
+      "sharpe": 0.2705650555114197,
+      "max_dd": 0.1563252048158562,
+      "ok": true
+    },
+    {
+      "setting": "regime.volatility_lookback_bars",
+      "value": 1752,
+      "return": 0.1435431528693134,
+      "sharpe": 0.27882334395880587,
+      "max_dd": 0.15351915483388479,
+      "ok": true
+    },
+    {
+      "setting": "regime.volatility_lookback_bars",
+      "value": 2628,
+      "return": 0.05746103468007213,
+      "sharpe": 0.13793589855123173,
+      "max_dd": 0.1563173983022702,
+      "ok": true
+    },
+    {
+      "setting": "regime.low_volatility_below_percentile",
+      "value": 0.4,
+      "return": 0.1640691284806275,
+      "sharpe": 0.31948423122678127,
+      "max_dd": 0.15231560718708925,
+      "ok": true
+    },
+    {
+      "setting": "regime.low_volatility_below_percentile",
+      "value": 0.6,
+      "return": 0.17422938040558433,
+      "sharpe": 0.31869957702527735,
+      "max_dd": 0.1535191548338849,
+      "ok": true
+    },
+    {
+      "setting": "regime.free_fall_volatility_percentile",
+      "value": 0.92,
+      "return": 0.08189361815779783,
+      "sharpe": 0.17938449340380694,
+      "max_dd": 0.1519388885867774,
+      "ok": true
+    },
+    {
+      "setting": "regime.free_fall_volatility_percentile",
+      "value": 0.88,
+      "return": 0.08189361815779783,
+      "sharpe": 0.17938449340380694,
+      "max_dd": 0.1519388885867774,
+      "ok": true
+    },
+    {
+      "setting": "regime.free_fall_drop_from_20_day_high",
+      "value": 0.08000000000000002,
+      "return": 0.08189361815779783,
+      "sharpe": 0.17938449340380694,
+      "max_dd": 0.1519388885867774,
+      "ok": true
+    },
+    {
+      "setting": "regime.free_fall_drop_from_20_day_high",
+      "value": 0.12,
+      "return": 0.08189361815779783,
+      "sharpe": 0.17938449340380694,
+      "max_dd": 0.1519388885867774,
+      "ok": true
+    },
+    {
+      "setting": "regime.twenty_days_in_bars",
+      "value": 96,
+      "return": 0.08189361815779783,
+      "sharpe": 0.17938449340380694,
+      "max_dd": 0.1519388885867774,
+      "ok": true
+    },
+    {
+      "setting": "regime.twenty_days_in_bars",
+      "value": 144,
+      "return": 0.08189361815779783,
+      "sharpe": 0.17938449340380694,
+      "max_dd": 0.1519388885867774,
+      "ok": true
+    },
+    {
+      "setting": "regime.rising_fast_ratio",
+      "value": 1.2,
+      "return": 0.032641656456796175,
+      "sharpe": 0.09554848195999065,
+      "max_dd": 0.1524662779353907,
+      "ok": false
+    },
+    {
+      "setting": "regime.rising_fast_ratio",
+      "value": 1.3,
+      "return": 0.08194808298266665,
+      "sharpe": 0.1791697492054035,
+      "max_dd": 0.15336284149888535,
+      "ok": true
+    },
+    {
+      "setting": "regime.trend_bars",
+      "value": 40,
+      "return": 0.1533251441326846,
+      "sharpe": 0.24849295302509453,
+      "max_dd": 0.15480714865388456,
+      "ok": true
+    },
+    {
+      "setting": "regime.trend_bars",
+      "value": 60,
+      "return": -0.06238374421449622,
+      "sharpe": -0.10241281814272044,
+      "max_dd": 0.16047684400737317,
+      "ok": false
+    },
+    {
+      "setting": "regime.clear_trend_atrs",
+      "value": 1.6,
+      "return": 0.15604506796968254,
+      "sharpe": 0.27712557437542673,
+      "max_dd": 0.15069793393441133,
+      "ok": true
+    },
+    {
+      "setting": "regime.clear_trend_atrs",
+      "value": 2.4,
+      "return": 0.05906924832840499,
+      "sharpe": 0.14254954543230958,
+      "max_dd": 0.1521790934598779,
+      "ok": true
+    },
+    {
+      "setting": "regime.no_trend_atrs",
+      "value": 0.8,
+      "return": 0.08077198324391976,
+      "sharpe": 0.17774783026602578,
+      "max_dd": 0.15281810160337972,
+      "ok": true
+    },
+    {
+      "setting": "regime.no_trend_atrs",
+      "value": 1.2,
+      "return": 0.08622754462644266,
+      "sharpe": 0.18512360921325785,
+      "max_dd": 0.15094124479940318,
+      "ok": true
+    },
+    {
+      "setting": "regime.band_bars",
+      "value": 24,
+      "return": 0.0733292832858301,
+      "sharpe": 0.16446419301342968,
+      "max_dd": 0.15381161962841516,
+      "ok": true
+    },
+    {
+      "setting": "regime.band_bars",
+      "value": 36,
+      "return": 0.08878164452346016,
+      "sharpe": 0.19105131334150216,
+      "max_dd": 0.15193888858677695,
+      "ok": true
+    },
+    {
+      "setting": "regime.band_max_width_atrs",
+      "value": 4.800000000000001,
+      "return": 0.07468693286380113,
+      "sharpe": 0.16777778036601762,
+      "max_dd": 0.15280310301624878,
+      "ok": true
+    },
+    {
+      "setting": "regime.band_max_width_atrs",
+      "value": 7.199999999999999,
+      "return": 0.07373926125513619,
+      "sharpe": 0.16505142208120527,
+      "max_dd": 0.15348840232759475,
+      "ok": true
+    }
+  ],
+  "random": {
+    "score": 0.09668394839528711,
+    "percentile": 0.9,
+    "random_median": -0.05148510400625241,
+    "random_95th": 0.1436836497544155
+  },
+  "crashes": {
+    "March 2020 crash (Feb-Apr 2020)": {
+      "strategy_return": 0.05759351710902805,
+      "strategy_max_dd": 0.046850341196393086,
+      "bh_return": -0.0552642017600975,
+      "bh_max_dd": 0.5601440883875703
+    },
+    "2022 bear market (all of 2022)": {
+      "strategy_return": -0.04240212063432358,
+      "strategy_max_dd": 0.10268256583038948,
+      "bh_return": -0.6414703443088929,
+      "bh_max_dd": 0.6721392902034937
+    }
+  },
+  "trades": {
+    "count": 111,
+    "win_rate": 0.3783783783783784,
+    "by_strategy": {
+      "calm": {
+        "count": 88,
+        "sum": 46.04
+      },
+      "nervous": {
+        "count": 10,
+        "sum": -5.55
+      },
+      "ranging": {
+        "count": 13,
+        "sum": -16.09
+      }
+    },
+    "avg_bars_held": 16.72072072072072
+  },
+  "exposure": 0.11397690985015967,
+  "seconds": 19.1
+}
