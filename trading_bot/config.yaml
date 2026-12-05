@@ -1,6 +1,6 @@
 # Trading bot settings, in plain English.
 # Only changed when you ask. Claude edits this file for you.
-# STATUS: DRAFT. 3 of 5 intake answers in. Nothing gets built until you confirm.
+# STATUS: DRAFT. 4 of 5 intake answers in. Nothing gets built until you confirm.
 
 market:
   symbol: BTC/USDT        # Bitcoin priced in USDT (a US-dollar stablecoin)
@@ -21,7 +21,9 @@ money:
   note_currency: capital is in TWD but the pair is BTC/USDT, so converting TWD to USDT adds a cost; one more reason to check BTC/TWD
   to_check_at_build: MAX minimum order size (a typical position here is only about NT$1,000-3,000)
 
-holding_time: NOT ANSWERED YET            # question 4
+holding_time:
+  typical: 1 to 5 days                    # 6 to 30 four-hour bars
+  hard_cap: 5 days                        # any trade still open after 30 bars is closed
 never_trade: NOT ANSWERED YET             # question 5
 
 # ---- Defaults from your prompt (unchanged unless you say so) ----
