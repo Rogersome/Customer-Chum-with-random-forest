@@ -1,0 +1,52 @@
+# Trading bot settings, in plain English.
+# Only changed when you ask. Claude edits this file for you.
+# STATUS: DRAFT. 1 of 5 intake answers in. Nothing gets built until you confirm.
+
+market:
+  symbol: BTC/USDT        # Bitcoin priced in USDT (a US-dollar stablecoin)
+  bar_size: 4h            # one bar = 4 hours of trading
+  type: spot              # spot only: no leverage, no futures, no funding fees
+
+broker:
+  exchange: NOT ANSWERED YET        # question 2
+  mode: paper                       # stays paper until 30 paper days AND you type "go live"
+
+money:
+  capital: NOT ANSWERED YET               # question 3
+  max_risk_per_trade: NOT ANSWERED YET    # question 3
+
+holding_time: NOT ANSWERED YET            # question 4
+never_trade: NOT ANSWERED YET             # question 5
+
+# ---- Defaults from your prompt (unchanged unless you say so) ----
+
+regime:
+  bars_that_must_agree_before_switching: 3
+
+kill_switch:                      # plain code, checked before EVERY order; nothing overrides it
+  max_drawdown_from_peak: 15%     # at this level the bot stays off until you restart it by hand
+  max_loss_today: 3%
+  max_losses_in_a_row_today: 3
+  max_open_positions: 3
+  every_order_needs_a_stop: yes
+  max_data_age_in_bars: 2         # on 4h bars that is 8 hours; to review when you confirm
+
+exam:
+  min_years_of_real_history: 5
+  costs_included: [fees, slippage]
+  stress: double fees and every signal delayed by one bar
+  parameter_wiggle: 20%           # results must hold when each setting moves 20% either way
+  random_strategies_to_beat: 1000
+  must_rank_in_top: 5%
+
+schedule:
+  time_zone: NOT CONFIRMED YET
+  night_review: "02:00"
+  morning_report: "08:00"
+
+server:
+  budget_per_month: $6
+
+go_live:
+  min_paper_trading_days: 30
+  you_must_type: "go live"
