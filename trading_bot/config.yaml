@@ -1,6 +1,6 @@
 # Trading bot settings, in plain English.
 # Only changed when you ask. Claude edits this file for you.
-# STATUS: DRAFT. 4 of 5 intake answers in. Nothing gets built until you confirm.
+# STATUS: DRAFT. 5 of 5 intake answers in. Waiting for your confirmation. Nothing gets built until you confirm.
 
 market:
   symbol: BTC/USDT        # Bitcoin priced in USDT (a US-dollar stablecoin)
@@ -24,7 +24,12 @@ money:
 holding_time:
   typical: 1 to 5 days                    # 6 to 30 four-hour bars
   hard_cap: 5 days                        # any trade still open after 30 bars is closed
-never_trade: NOT ANSWERED YET             # question 5
+never:
+  - borrow, use leverage, trade futures, or sell short   # locked in by spot-only
+  - add to a losing trade                                 # no buying more as the price falls
+  - trade anything except BTC
+  - put more than 1/3 of capital into one trade           # about NT$3,300
+  - use market orders to enter                            # stop orders to exit are always allowed
 
 # ---- Defaults from your prompt (unchanged unless you say so) ----
 
