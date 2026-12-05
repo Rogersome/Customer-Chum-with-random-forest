@@ -4,9 +4,10 @@ Read this first in every new session.
 
 ## Status (2026-12-05)
 
-**Exam attempt 2: design fixed and saved BEFORE running (this commit). Result: pending.**
-Attempt 1 FAILED all 5 tests (`reports/attempt_1/exam_report.md`). The bot refuses to trade
-until an attempt passes. You chose option 1 (redesign), at most 3 attempts in total.
+**Exam attempt 2 FAILED 3 of 5 tests (`reports/attempt_2/exam_report.md`). The bot refuses to trade.**
+Attempt 1 failed all 5 (`reports/attempt_1/exam_report.md`). One attempt left (max 3).
+`reports/exam_gate.json` says passed=false, which is the only file the bot will read to decide whether it may trade.
+Waiting for your decision.
 
 ## Done
 
@@ -22,8 +23,7 @@ until an attempt passes. You chose option 1 (redesign), at most 3 attempts in to
 
 ## Next
 
-- Run exam attempt 2 and show you the table
-- If it fails: at most one more attempt (attempt 3), then stop
+- Your choice: stop, watch-only mode, or the last attempt (3)
 - Not started until a strategy passes: paper broker, failure simulations (stress tests), Telegram alerts, night shift, morning report, server deployment
 
 ## Exam attempts (every attempt is listed, passes and failures)
@@ -31,7 +31,7 @@ until an attempt passes. You chose option 1 (redesign), at most 3 attempts in to
 | # | Date | Design | Result |
 |---|---|---|---|
 | 1 | 2026-12-05 | 4 regimes as specified; CALM trend breakout, RANGING band mean reversion, NERVOUS half-size breakout | FAILED 5/5. Walk-forward +8.2% over 7.4 years vs buy-and-hold +317%; Sharpe 0.18 vs 0.62; 15% brake hit 2022-10-28 |
-| 2 | 2026-12-05 | Same regimes. RANGING opens no trades. Trades held up to 10 days (was 5). Entries are post-only limit orders at the signal close (maker fee 0.08%, fill only if price trades 0.05% through). Exits unchanged (taker 0.16% + 0.10% slippage). Tuned: CALM breakout_bars, stop_atrs only | pending |
+| 2 | 2026-12-05 | Same regimes. RANGING opens no trades. Trades held up to 10 days (was 5). Entries are post-only limit orders at the signal close (maker fee 0.08%, fill only if price trades 0.05% through). Exits unchanged (taker 0.16% + 0.10% slippage). Tuned: CALM breakout_bars, stop_atrs only | FAILED 3/5. Walk-forward +51.2% vs buy-and-hold +317%; Sharpe 0.60 vs 0.62; worst drop 15.2% vs 77%; 15% brake hit 2025-03-25. Test 2: higher Sharpe in 5/15 periods (3 of those only because the bot was off after the brake while BTC fell). Test 3: +23.1% but brake hit. Tests 4 (36/36) and 5 (97.4%) PASSED |
 
 Diagnostic after attempt 1 (NOT a pass, and not used to change the verdict): if you had restarted
 the bot by hand after each brake, it would have made +13.8% over 7.4 years (Sharpe 0.22). The brake
