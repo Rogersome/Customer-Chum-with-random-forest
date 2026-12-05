@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>BTC 機器人・控制台</title>
+<style>
+  :root {
+    --bg: #0a101c; --card: #111a2b; --card-2: #172238; --chart-bg: #0f1727;
+    --line: #233046; --line-2: #33425e;
+    --text: #e8edf5; --text-2: #9aa6b8; --text-3: #707d92;
+    --up: #ff6b6b; --down: #3ccf9a;           /* Taiwan convention: red = up, green = down */
+    --amber: #e9b949;
+    --warn-bg: #3a2027; --warn-edge: #f08c8c; --warn-text: #f5bcbc;
+    --blue: #2d5890; --blue-edge: #6f9de0;
+    --series: #338ced;                         /* validated on --card / --chart-bg */
+    --danger-bg: #43202b; --danger-edge: #5e2a38; --danger-text: #a77584;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  body { padding: 12px 12px calc(180px + env(safe-area-inset-bottom)); }
+  .wrap { max-width: 480px; margin: 0 auto; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  .top { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; }
+  .quote-label { color: var(--text-2); font-size: 15px; }
+  .price { font-size: 42px; font-weight: 700; letter-spacing: -0.5px; margin: 8px 0 4px; line-height: 1.05; }
+  .price.stale { color: #c3cad6; }
+  .change { font-size: 16px; color: var(--text-2); }
+  .change.up { color: var(--up); } .change.down { color: var(--down); }
+  .twd { color: var(--text-3); font-size: 12px; margin-top: 4px; }
+  .status-box { border: 1px solid var(--line-2); border-radius: 14px; padding: 12px; width: 46%; min-width: 150px; }
+  .chip { display: inline-block; background: #2a3446; color: var(--text); font-size: 13px; font-weight: 600;
+    padding: 6px 10px; border-radius: 8px; }
+  .position { font-size: 26px; font-weight: 700; margin: 12px 0 8px; }
+  .sub { color: var(--text-2); font-size: 13px; line-height: 1.5; }
+
+  .div { border: 0; border-top: 1px solid var(--line); margin: 16px 0; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .stat { padding: 0 10px; border-left: 1px solid var(--line); min-width: 0; }
+  .stat:first-child { padding-left: 0; border-left: 0; }
+  .stat .k { color: var(--text-2); font-size: 13px; white-space: nowrap; }
+  .stat .v { font-size: 26px; font-weight: 700; margin-top: 10px; }
+  .v.up { color: var(--up); } .v.down { color: var(--down); }
+
+  .strategy-line { color: var(--amber); font-size: 15px; font-weight: 600; }
+  .fails { color: var(--text-2); font-size: 13px; margin: 6px 0 0; padding-left: 18px; line-height: 1.6; }
+  .banner { background: var(--warn-bg); border-left: 4px solid var(--warn-edge); color: var(--warn-text);
+    padding: 12px 14px; border-radius: 4px; font-size: 15px; margin-top: 14px; }
+  .banner small { display: block; color: #cf9aa0; font-size: 12px; margin-top: 4px; }
+  .regime { margin-top: 14px; background: var(--card-2); border: 1px solid var(--line-2); border-radius: 12px; padding: 12px 14px; }
+  .regime .name { font-size: 16px; font-weight: 700; }
+  .regime .name span { color: var(--text-2); font-weight: 400; font-size: 13px; margin-left: 6px; }
+  .regime ul { margin: 6px 0 0; padding-left: 18px; color: var(--text-2); font-size: 13px; line-height: 1.6; }
+
+  details.equity > summary { list-style: none; cursor: pointer; color: var(--text-2); font-size: 16px; padding: 2px 0; }
+  details.equity > summary::-webkit-details-marker { display: none; }
+  details.equity > summary::before { content: "▶ "; font-size: 12px; }
+  details.equity[open] > summary::before { content: "▼ "; }
+  .ranges { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+  .ranges { flex-wrap: nowrap; }
+  .ranges button { background: var(--card-2); border: 1px solid var(--line-2); color: var(--text-2);
+    border-radius: 10px; padding: 10px 0; font-size: 15px; font-family: inherit; cursor: pointer; flex: 1 1 auto; white-space: nowrap; }
+  .ranges button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue-edge); color: #fff; }
+  .chart-card { border: 1px solid var(--line-2); border-radius: 16px; padding: 16px 14px 14px; background: var(--chart-bg); }
+  .chart-title { font-weight: 700; font-size: 17px; }
+  .chart-note { color: var(--text-2); font-size: 12px; margin-top: 4px; }
+  #chart { display: block; width: 100%; height: 220px; margin-top: 10px; touch-action: pan-y; }
+  #chart text { fill: var(--text-2); font-size: 11px; font-family: inherit; }
+  #chart .hit:focus { outline: none; }
+  #chart .hit:focus-visible + .focus-ring { stroke: var(--blue-edge); }
+  .readout { margin-top: 8px; font-size: 14px; }
+  .readout b { font-weight: 700; }
+  .empty { color: var(--text-2); font-size: 14px; padding: 40px 0; text-align: center; }
+  details.table { margin-top: 10px; color: var(--text-2); font-size: 13px; }
+  details.table summary { cursor: pointer; }
+  details.table table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  details.table td, details.table th { padding: 4px 2px; border-bottom: 1px solid var(--line); text-align: left; }
+  details.table td:last-child, details.table th:last-child { text-align: right; }
+  .foot { color: var(--text-3); font-size: 12px; text-align: center; margin: 14px 0 0; line-height: 1.6; }
+
+  .dock { position: fixed; left: 0; right: 0; bottom: 0; background: #0d1423; border-top: 1px solid var(--line);
+    border-radius: 20px 20px 0 0; padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); z-index: 5; }
+  .dock .grid { max-width: 480px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .btn { border-radius: 10px; padding: 15px 6px; font-size: 16px; font-weight: 600; font-family: inherit;
+    border: 1px solid var(--line-2); background: var(--card-2); color: var(--text); cursor: pointer; white-space: nowrap; }
+  .btn.primary { background: var(--blue); border-color: var(--blue-edge); color: #fff; }
+  .btn.ghost { background: #1b2232; }
+  .btn.wide { grid-column: span 2; }
+  .btn.danger { background: var(--danger-bg); border-color: var(--danger-edge); color: var(--danger-text); }
+  .btn:disabled { cursor: not-allowed; opacity: .6; }
+
+  dialog { border: 1px solid var(--line-2); background: var(--card); color: var(--text); border-radius: 20px 20px 0 0;
+    width: 100%; max-width: 480px; margin: auto auto 0; padding: 20px 18px calc(18px + env(safe-area-inset-bottom)); }
+  dialog::backdrop { background: rgba(0, 0, 0, .55); }
+  dialog h2 { margin: 0 0 12px; font-size: 19px; }
+  dialog p { color: var(--text-2); font-size: 14px; line-height: 1.6; margin: 8px 0; }
+  dialog .rows { margin: 8px 0; }
+  dialog .row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  dialog .row span:first-child { color: var(--text-2); }
+  dialog h3 { font-size: 15px; margin: 14px 0 4px; }
+  dialog ul { margin: 0; padding-left: 18px; color: var(--text-2); font-size: 14px; line-height: 1.6; }
+  dialog .close { width: 100%; margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="panel" aria-label="行情與狀態">
+    <div class="top">
+      <div>
+        <div class="quote-label" id="quote-label">即時行情</div>
+        <div class="price num" id="price">—</div>
+        <div class="change num" id="change">—</div>
+        <div class="twd num" id="twd"></div>
+      </div>
+      <div class="status-box">
+        <span class="chip" id="auto-chip">自動策略未啟用</span>
+        <div class="position" id="position">空手</div>
+        <div class="sub" id="market-status">—</div>
+      </div>
+    </div>
+
+    <hr class="div">
+    <div class="stats">
+      <div class="stat"><div class="k" id="realized-label">今日 已實現（元）</div><div class="v num" id="realized">0</div></div>
+      <div class="stat"><div class="k">未實現（元）</div><div class="v num" id="unrealized">0</div></div>
+      <div class="stat"><div class="k">權益數（元）</div><div class="v num" id="equity">0</div></div>
+    </div>
+    <hr class="div">
+
+    <div class="strategy-line" id="strategy-line">策略未啟用</div>
+    <ul class="fails" id="fails"></ul>
+    <div class="banner" id="stale-banner" hidden>行情尚未更新・顯示最後點位<small id="stale-detail"></small></div>
+    <div class="regime" id="regime-box">
+      <div class="name" id="regime-name">—</div>
+      <ul id="regime-why"></ul>
+    </div>
+
+    <hr class="div">
+    <details class="equity" open>
+      <summary>權益數變化</summary>
+      <div class="ranges" role="group" aria-label="時間範圍">
+        <button type="button" data-range="7d" aria-pressed="false">近 7 天</button>
+        <button type="button" data-range="1m" aria-pressed="false">近一個月</button>
+        <button type="button" data-range="all" aria-pressed="true">全部</button>
+        <button type="button" id="refresh">重新整理</button>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">權益數・模擬帳戶</div>
+        <div class="chart-note" id="equity-label"></div>
+        <svg id="chart" role="img" aria-label="權益數走勢圖"></svg>
+        <div class="readout num" id="readout"></div>
+        <details class="table">
+          <summary>以表格檢視</summary>
+          <table><thead><tr><th>時間（台灣）</th><th>權益（元）</th></tr></thead><tbody id="table-body"></tbody></table>
+        </details>
+      </div>
+    </details>
+    <p class="foot" id="foot"></p>
+  </section>
+</div>
+
+<nav class="dock" aria-label="操作">
+  <div class="grid">
+    <button class="btn" type="button" data-sheet="risk">⚙︎ 策略與風控</button>
+    <button class="btn primary" type="button" data-sheet="start">啟動策略</button>
+    <button class="btn ghost" type="button" data-sheet="status" id="status-btn">已暫停 / 未啟用</button>
+    <button class="btn primary wide" type="button" data-sheet="rules">進出場設定</button>
+    <button class="btn danger" type="button" data-sheet="close" id="close-btn">平倉（需確認）</button>
+  </div>
+</nav>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <h2 id="sheet-title"></h2>
+  <div id="sheet-body"></div>
+  <button class="btn close" type="button" id="sheet-close">關閉</button>
+</dialog>
+
+<script type="application/json" id="data">__DASHBOARD_DATA__</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const $ = (id) => document.getElementById(id);
+  const MINUS = '−';
+  const fmt = (n, d = 0) => Math.abs(n).toLocaleString('zh-TW', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const signed = (n, d = 0) => (n < 0 ? MINUS : '') + fmt(n, d);
+  const pct = (x, d = 1) => (x * 100).toFixed(d) + '%';
+  const tw = (ms, opts) => new Date(ms).toLocaleString('zh-TW', Object.assign({ timeZone: 'Asia/Taipei', hour12: false }, opts));
+  const twFull = (ms) => tw(ms, { year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const twShort = (ms) => tw(ms, { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const twDate = (ms) => tw(ms, { year: 'numeric', month: 'numeric', day: 'numeric' });
+  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+
+  // ---------------- quote ----------------
+  const q = { price: D.last_price, at: Date.parse(D.last_price_time), ref: D.price_day_ago, live: false };
+  $('quote-label').textContent = '即時行情・' + D.symbol;
+
+  function renderQuote() {
+    const stale = Date.now() - q.at > D.stale_after_minutes * 60000;
+    const p = $('price');
+    p.textContent = fmt(q.price, 0);
+    p.classList.toggle('stale', stale);
+    const diff = q.price - q.ref, ratio = diff / q.ref;
+    const c = $('change');
+    c.className = 'change num ' + (diff > 0 ? 'up' : diff < 0 ? 'down' : '');
+    c.textContent = (diff > 0 ? '▲ ' : diff < 0 ? '▼ ' : '') + fmt(diff, 0) + '（' + pct(Math.abs(ratio), 2) + '）';
+    $('twd').textContent = '24 小時漲跌・≈ NT$' + fmt(q.price * D.twd_per_usdt, 0) + '・' + D.exchange.split(' ')[0];
+    $('stale-banner').hidden = !stale;
+    $('stale-detail').textContent = '最後點位時間：' + twFull(q.at) + '（超過 ' + D.stale_after_minutes + ' 分鐘未更新）';
+    $('market-status').textContent = (stale ? '資料延遲・最後點位' : '24 小時交易・即時');
+  }
+
+  async function fetchTicker() {
+    try {
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 8000);
+      const r = await fetch('https://max-api.maicoin.com/api/v2/tickers/' + encodeURIComponent(D.max_market_id),
+                            { signal: ctl.signal, cache: 'no-store' });
+      clearTimeout(timer);
+      const j = await r.json();
+      const last = parseFloat(j.last), open = parseFloat(j.open), at = Number(j.at) * 1000;
+      if (isFinite(last) && last > 0 && isFinite(at)) {
+        q.price = last; q.at = at; q.live = true;
+        if (isFinite(open) && open > 0) q.ref = open;
+      }
+    } catch (e) { q.live = false; }
+    renderQuote();
+  }
+
+  // ---------------- account & strategy ----------------
+  function colorize(node, n) { node.classList.remove('up', 'down'); if (n > 0) node.classList.add('up'); if (n < 0) node.classList.add('down'); }
+  $('realized-label').textContent = tw(Date.now(), { month: '2-digit', day: '2-digit' }) + ' 已實現（元）';
+  $('realized').textContent = signed(D.pnl.realized_today); colorize($('realized'), D.pnl.realized_today);
+  $('unrealized').textContent = signed(D.pnl.unrealized); colorize($('unrealized'), D.pnl.unrealized);
+  $('equity').textContent = fmt(D.pnl.equity);
+  $('position').textContent = D.position.label;
+  $('auto-chip').textContent = D.strategy.enabled ? '自動策略運行中' : '自動策略未啟用';
+  $('close-btn').disabled = D.position.count === 0;
+  $('close-btn').title = D.position.count === 0 ? '目前空手，沒有部位可平倉' : '';
+
+  const s = D.strategy;
+  let line = '策略未啟用';
+  if (!s.exam_passed) line += '：考試未通過（第 ' + s.attempt + ' 次，最多 ' + s.max_attempts + ' 次）';
+  if (s.stopped) line += '・已停止';
+  $('strategy-line').textContent = line;
+  s.failed_tests.forEach((t) => $('fails').appendChild(el('li', '未通過：' + t)));
+
+  $('regime-name').textContent = '市場狀態：' + D.regime.zh;
+  $('regime-name').appendChild(el('span', D.regime.code + '・截至 ' + twShort(Date.parse(D.regime.as_of))));
+  D.regime.why.forEach((w) => $('regime-why').appendChild(el('li', w)));
+
+  $('equity-label').textContent = D.equity_label;
+  $('foot').textContent = '唯讀快照：按鈕只顯示設定與狀態，不會下單或撤單。產生時間 ' + twFull(Date.parse(D.generated_at)) + '（台灣）';
+
+  // ---------------- equity chart ----------------
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const svg = $('chart');
+  let range = 'all', pts = [], cursor = -1;
+  const node = (tag, attrs) => { const e = document.createElementNS(svgNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+
+  function seriesFor(r) {
+    const four = D.equity_series['4h'], daily = D.equity_series.daily;
+    if (!four.length && !daily.length) return [];
+    if (r === 'all') return daily;
+    const end = four[four.length - 1][0], days = r === '7d' ? 7 : 31;
+    return four.filter((p) => p[0] >= end - days * 86400000);
+  }
+
+  function niceTicks(min, max, n) {
+    const out = []; for (let i = 0; i < n; i++) out.push(min + (max - min) * i / (n - 1)); return out;
+  }
+
+  function draw() {
+    pts = seriesFor(range);
+    svg.replaceChildren();
+    const tbody = $('table-body'); tbody.replaceChildren();
+    if (!pts.length) {
+      $('readout').textContent = '尚無權益資料';
+      return;
+    }
+    const W = svg.clientWidth || 320, H = 220, L = 50, R = 14, T = 10, B = 28;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+    let lo = Math.min(...ys), hi = Math.max(...ys);
+    if (hi - lo < 1) { lo -= 50; hi += 50; }
+    const padY = (hi - lo) * 0.08; lo -= padY; hi += padY;
+    const x0 = xs[0], x1 = xs[xs.length - 1] === x0 ? x0 + 1 : xs[xs.length - 1];
+    const X = (t) => L + (t - x0) / (x1 - x0) * (W - L - R);
+    const Y = (v) => T + (hi - v) / (hi - lo) * (H - T - B);
+
+    niceTicks(lo, hi, 4).forEach((v) => {
+      const y = Y(v);
+      svg.appendChild(node('line', { x1: L, x2: W - R, y1: y, y2: y, stroke: '#233046', 'stroke-width': 1 }));
+      const t = node('text', { x: L - 6, y: y + 4, 'text-anchor': 'end' }); t.textContent = fmt(v); svg.appendChild(t);
+    });
+    const tx0 = node('text', { x: L, y: H - 8, 'text-anchor': 'start' }); tx0.textContent = range === 'all' ? twDate(x0) : twShort(x0);
+    const tx1 = node('text', { x: W - R, y: H - 8, 'text-anchor': 'end' }); tx1.textContent = range === 'all' ? twDate(x1) : twShort(x1);
+    svg.append(tx0, tx1);
+
+    // dotted line = simulated data (exam), not real trading
+    const d = pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' ');
+    svg.appendChild(node('path', { d, fill: 'none', stroke: '#338ced', 'stroke-width': 2,
+      'stroke-dasharray': '1 4', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+    if (pts.length <= 60) {
+      pts.forEach((p) => svg.appendChild(node('circle', { cx: X(p[0]), cy: Y(p[1]), r: 4,
+        fill: '#338ced', stroke: '#0f1727', 'stroke-width': 2 })));
+    }
+    const guide = node('line', { y1: T, y2: H - B, stroke: '#8aa4c8', 'stroke-width': 1, 'stroke-dasharray': '2 3' });
+    const ring = node('circle', { r: 5.5, fill: '#0f1727', stroke: '#338ced', 'stroke-width': 2.5 });
+    const hit = node('rect', { x: L, y: 0, width: W - L - R, height: H, fill: 'transparent', class: 'hit', tabindex: 0,
+      'aria-label': '權益數走勢，用左右鍵移動' });
+    svg.append(guide, ring, hit);
+
+    function place(i) {
+      cursor = Math.max(0, Math.min(pts.length - 1, i));
+      const p = pts[cursor], x = X(p[0]), y = Y(p[1]);
+      guide.setAttribute('x1', x); guide.setAttribute('x2', x);
+      ring.setAttribute('cx', x); ring.setAttribute('cy', y);
+      const r = $('readout'); r.replaceChildren(document.createTextNode(twFull(p[0]) + '・權益 '));
+      r.appendChild(el('b', fmt(p[1]))); r.appendChild(document.createTextNode(' 元'));
+    }
+    function nearest(clientX) {
+      const box = svg.getBoundingClientRect();
+      const t = x0 + ((clientX - box.left) * (W / box.width) - L) / (W - L - R) * (x1 - x0);
+      let best = 0; for (let i = 1; i < pts.length; i++) if (Math.abs(pts[i][0] - t) < Math.abs(pts[best][0] - t)) best = i;
+      return best;
+    }
+    hit.addEventListener('pointermove', (e) => place(nearest(e.clientX)));
+    hit.addEventListener('pointerdown', (e) => place(nearest(e.clientX)));
+    hit.addEventListener('pointerleave', () => place(pts.length - 1));
+    hit.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { place(cursor - 1); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { place(cursor + 1); e.preventDefault(); }
+    });
+    place(pts.length - 1);
+
+    pts.slice(-12).reverse().forEach((p) => {
+      const tr = document.createElement('tr');
+      tr.append(el('td', range === 'all' ? twDate(p[0]) : twShort(p[0])), el('td', fmt(p[1])));
+      tbody.appendChild(tr);
+    });
+  }
+
+  document.querySelectorAll('.ranges button[data-range]').forEach((b) => b.addEventListener('click', () => {
+    range = b.dataset.range;
+    document.querySelectorAll('.ranges button[data-range]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    draw();
+  }));
+  $('refresh').addEventListener('click', () => { fetchTicker(); draw(); });
+  new ResizeObserver(() => draw()).observe(svg);
+
+  // ---------------- sheets (read-only) ----------------
+  const sheet = $('sheet');
+  function rows(list) {
+    const box = el('div', null, 'rows');
+    list.forEach(([k, v]) => { const r = el('div', null, 'row'); r.append(el('span', k), el('span', v)); box.appendChild(r); });
+    return box;
+  }
+  const lim = D.limits;
+  const dd = D.pnl.peak ? 1 - D.pnl.equity / D.pnl.peak : 0;
+  const SHEETS = {
+    risk: () => ['策略與風控', [
+      el('p', '風控是純程式碼，每次下單前與每根K棒後檢查，任何人都無法覆蓋。'),
+      rows([
+        ['從高點回落', pct(dd) + ' / ' + pct(lim.max_drawdown, 0) + '（到達後需手動重啟）'],
+        ['今日虧損', '0.0% / ' + pct(lim.max_loss_today, 0)],
+        ['今日連續虧損', '0 / ' + lim.max_losses_in_a_row + ' 筆'],
+        ['持倉數', D.position.count + ' / ' + lim.max_positions],
+        ['資料延遲上限', lim.max_data_age_bars + ' 根K棒（' + lim.max_data_age_bars * lim.bar_hours + ' 小時）'],
+        ['無報價警示', D.stale_after_minutes + ' 分鐘：停止開新倉並通知'],
+        ['每筆風險', pct(lim.risk_per_trade, 0) + '（停損時最多虧損）'],
+      ]),
+      el('p', '任一項觸發：取消所有掛單、平掉所有部位、暫停，並告訴你原因。'),
+    ]],
+    start: () => {
+      if (s.exam_passed && !s.stopped) return ['啟動策略', [el('p', '考試已通過。啟動需在伺服器上執行，並先完成 30 天紙上交易；真實資金需你輸入「go live」。此頁面不會下單。')]];
+      const body = [el('p', '依你的規則，考試未通過的策略不得交易（紙上或真實資金都不行）。這個按鈕無法覆蓋考試結果。')];
+      if (s.failed_tests.length) {
+        body.push(el('h3', '第 ' + s.attempt + ' 次考試（最多 ' + s.max_attempts + ' 次）未通過'));
+        const ul = el('ul'); s.failed_tests.forEach((t) => ul.appendChild(el('li', t))); body.push(ul);
+      }
+      if (s.stopped) body.push(el('p', '你已決定停止策略開發，機器人目前沒有運行。'));
+      if (s.report) body.push(el('p', '完整報告：' + s.report));
+      return ['無法啟動策略', body];
+    },
+    status: () => ['運行狀態', [rows([
+      ['模式', s.mode === 'paper' ? '紙上交易（模擬）' : s.mode],
+      ['自動策略', s.enabled ? '運行中' : '未啟用'],
+      ['考試', s.exam_passed ? '已通過' : '未通過（第 ' + s.attempt + ' 次）'],
+      ['機器人', s.stopped ? '已停止（你的決定）' : '未運行'],
+      ['部位', D.position.label],
+      ['市場狀態', D.regime.zh + '（' + D.regime.code + '）'],
+    ])]],
+    rules: () => {
+      const body = [el('p', '每種市場狀態只跑一個策略。進場一律用掛在簿上的限價單，不用市價單進場。')];
+      D.playbook.forEach((pb) => {
+        body.push(el('h3', pb.regime));
+        const ul = el('ul'); pb.rules.forEach((r) => ul.appendChild(el('li', r))); body.push(ul);
+      });
+      return ['進出場設定', body];
+    },
+    close: () => ['平倉', [el('p', D.position.count ? '確認後才會平倉（此頁面為唯讀，不會送出）。' : '目前空手，沒有部位可平倉。')]],
+  };
+  document.querySelectorAll('[data-sheet]').forEach((b) => b.addEventListener('click', () => {
+    const [title, body] = SHEETS[b.dataset.sheet]();
+    $('sheet-title').textContent = title;
+    $('sheet-body').replaceChildren(...body);
+    sheet.showModal();
+  }));
+  $('sheet-close').addEventListener('click', () => sheet.close());
+  sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
+
+  renderQuote();
+  draw();
+  fetchTicker();
+  setInterval(fetchTicker, 15000);
+  setInterval(renderQuote, 30000);
+})();
+</script>
+</body>
+</html>

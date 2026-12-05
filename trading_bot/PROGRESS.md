@@ -26,6 +26,17 @@ Attempt 1 failed all 5 tests (`reports/attempt_1/exam_report.md`); attempt 2 fai
   If you do, write the design down and save it before running the exam, as with attempts 1 and 2.
 - Not started until a strategy passes: paper broker, failure simulations (stress tests), Telegram alerts, night shift, morning report, server deployment
 
+## Dashboard (added 2026-12-06)
+
+- `ui/dashboard.html`: phone-sized control panel styled after your screenshot. Open it in any browser.
+- Read-only snapshot: the buttons show settings and status, but never place or cancel orders.
+- Live price: the page tries MAX's public price every 15 seconds. If that fails, or the price is more than
+  10 minutes old, it shows the last saved price with the red warning "行情尚未更新・顯示最後點位".
+- The equity chart is the exam's simulated equity (attempt 2), clearly labeled as not real trading.
+  Account numbers show the paper capital (NT$10,000, flat, no trades).
+- Rebuild after any change: `python -m bot.dashboard` (needs the price history in data/).
+- Colors follow Taiwan's convention: red = up, green = down.
+
 ## Exam attempts (every attempt is listed, passes and failures)
 
 | # | Date | Design | Result |
