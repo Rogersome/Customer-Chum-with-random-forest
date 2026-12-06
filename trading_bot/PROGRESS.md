@@ -2,9 +2,13 @@
 
 Read this first in every new session.
 
-## Status (2026-12-05)
+## Status (2026-12-06)
 
-**STOPPED by your decision on 2026-12-05. No trading, paper or live. Nothing is running.**
+**US stocks + crypto research (2026-12-06): NO TRADING.** None of the 6 pre-registered strategies passed all
+5 tests (`reports/multi/SUMMARY.md`, gate `reports/multi/gate.json` says trade=false). Closest: C5 Breakout, 4/5.
+The hold-out (2025-07-01 onward) was not used and is still clean.
+
+**BTC bot: STOPPED by your decision on 2026-12-05. No trading, paper or live. Nothing is running.**
 Attempt 1 failed all 5 tests (`reports/attempt_1/exam_report.md`); attempt 2 failed 3 of 5
 (`reports/attempt_2/exam_report.md`). Attempt 3 was not used. `reports/exam_gate.json` says passed=false.
 
@@ -20,9 +24,34 @@ Attempt 1 failed all 5 tests (`reports/attempt_1/exam_report.md`); attempt 2 fai
 - [x] Look-ahead tests: scrambling every future bar changes nothing before it (`tests/test_no_lookahead.py`)
 - [x] Exam (`bot/exam.py`), attempt 1: FAILED
 
+- [x] US stocks + crypto: plan and strategy list committed before any data (`multi/PLAN.md`)
+- [x] Data: SPY, QQQ, BTC-USD, ETH-USD daily (Yahoo, dividend-adjusted) + 3-month T-bill (FRED DTB3), with SHA-256 manifest
+      (`multi/data.py`); Yahoo BTC checked against Binance: median gap 0.09% over 3,397 days
+- [x] Daily portfolio simulator with trailing stops, kill switch, per-asset costs, cash interest (`multi/sim.py`)
+- [x] Six strategy files in plain English (`multi/strategies/c1..c6`)
+- [x] Exam + reports with every trade and order (`multi/exam.py`, `reports/multi/`): NO strategy passed
+- [x] Tests: 24 new (no look-ahead by truncation and scrambled future, whole-run truncation, 3-position limit); 44 in total pass
+
+## US stocks + crypto exam (2026-12-06)
+
+Test months 2018-07-01 .. 2025-06-30, 14 periods, each tuned on the 36 months before it. After costs.
+
+| Strategy | Tests passed | Return | Sharpe | Max DD | Buy-and-hold same assets |
+|---|---|---|---|---|---|
+| C1 Trend filter (SPY, QQQ, BTC, ETH) | 0/5 | +22.4% | 0.10 | 17.5% (brake) | +761.3%, 0.92, 56.4% |
+| C2 Dual momentum (SPY, QQQ, BTC, ETH) | 0/5 | +2.4% | -0.50 | 15.2% (brake) | +761.3%, 0.92, 56.4% |
+| C3 Trend + volatility target (SPY, QQQ, BTC, ETH) | 2/5 | +68.7% | 0.67 | 10.8% | +761.3%, 0.92, 56.4% |
+| C4 Dip buying (SPY, QQQ) | 2/5 | +37.0% | 0.44 | 6.8% | +196.0%, 0.70, 30.7% |
+| C5 Breakout (SPY, QQQ, BTC, ETH) | 4/5 (failed test 2: 6/14 periods) | +234.3% | 1.19 | 14.7% | +761.3%, 0.92, 56.4% |
+| C6 Crypto trend (BTC, ETH) | 1/5 | +58.0% | 0.50 | 15.5% (brake) | +1143.4%, 0.84, 76.3% |
+
+C5 risk flag: 5 of its 12 versions with a setting moved 20% hit the 15% brake (test 4 only scores profit and Sharpe).
+
 ## Next
 
-- Nothing. To restart later, read this file first, then decide whether to use attempt 3 (the last one).
+- US stocks + crypto: nothing, unless you decide otherwise. Any new strategy would be designed after seeing the
+  2018-2025 results, so only the hold-out (2025-07-01 onward, about 17 months) would be a clean test for it.
+- BTC bot: nothing. To restart later, read this file first, then decide whether to use attempt 3 (the last one).
   If you do, write the design down and save it before running the exam, as with attempts 1 and 2.
 - Not started until a strategy passes: paper broker, failure simulations (stress tests), Telegram alerts, night shift, morning report, server deployment
 
@@ -76,9 +105,28 @@ Only a bug was fixed (below).
 | 2026-12-05 | RANGING: no new trades | Attempt 1: mean reversion won 23% of trades and lost money |
 | 2026-12-05 | Entries: post-only limit orders (maker fee 0.08% instead of 0.16%) | Attempt 1: average trade +0.09% vs about 0.52% costs per trade. MAX supports post_only orders. Cost: some breakouts that never dip will be missed |
 | 2026-12-05 | NERVOUS unchanged | Not part of the change you approved, even though it lost money in attempt 1 (10 trades) |
+| 2026-12-06 | New target: SPY, QQQ, BTC, ETH + T-bill cash, daily bars | Your request (US stocks + crypto, my choice). Funds avoid survivorship bias; deep, liquid, cheap to trade |
+| 2026-12-06 | Six strategies, grids, exam and selection rule fixed in `multi/PLAN.md` before data | Testing many ideas raises the chance of a lucky pass; the list cannot grow after results |
+| 2026-12-06 | Kill switch kept as is; trailing stop 3 x ATR(20) on every position; no leverage, no shorting | Your rules. "BTC only", "1/3 per trade" and "never add to a loser" dropped: you said no limitation on strategy |
+| 2026-12-06 | Costs: stocks 0.05% per fill, crypto 0.26% per fill, cash fund 0.10%/yr (all ESTIMATES) | Commission-free US broker + spread; MAX taker fee + slippage as before |
+| 2026-12-06 | Walk-forward as one continuous account (positions carry across periods, settings switch at each period start) | A live bot would not sell everything every 6 months |
+| 2026-12-06 | Sharpe measured above cash (T-bill fund) | Otherwise sitting in cash scores a huge Sharpe from tiny day-to-day noise |
+| 2026-12-06 | Benchmark = buy and hold the strategy's own assets, equal weights, monthly rebalance, no stops | "The same assets bought and held" in the plan |
+| 2026-12-06 | Random test keeps each trade's asset, holding time and size; only the entry day is random | Tests timing skill, the plain reading of "same trades" |
+| 2026-12-06 | Readings of the plan: "each Monday" = first US trading day of the week (C1, C3); "10 days" = 10 trading days (C4); C5 inverse-volatility weight = 0.10 / volatility, max 1/3 | Written into each strategy file before the exam |
+| 2026-12-06 | A new position waits while 3 are still open (e.g. a stock sale that can only fill on Monday) | The bot must never send an order for a 4th position; the kill switch would halt it |
+| 2026-12-06 | Sanity run before the exam (middle settings, test months) | Seen, nothing changed because of it. Disclosed in the summary |
+| 2026-12-06 | Verdict NO TRADING; rules not loosened for C5 | The exam decides, not the closeness of a result |
 | 2026-12-05 | Stop the strategy search after attempt 2; attempt 3 not used | Your choice (recommended). Two attempts showed this style (short trend trades, small risk, spot only) does not beat buy-and-hold per period under your exam; a third tweak was more likely to give a lucky pass than a real edge |
 
 ## Open items
+
+- Known simulator detail (BTC 4h bot, not fixed because it is stopped): the daily-loss limit measures today's loss
+  from the close of the first 4h bar of the Taiwan day, not from the previous day's close, so the first bar's move
+  is missed. The daily US stocks + crypto simulator measures from the previous close.
+- US stocks + crypto: the kill switch is checked once a day at the close in the test, so a fall can overshoot 15%
+  (seen: 15.2% to 17.5%). Returns are in US$; NT$/US$ moves and the bank wire fee from Taiwan (often several hundred NT$) are not included.
+- Network: query1.finance.yahoo.com and fred.stlouisfed.org were added on 2026-12-06 for the stock + crypto data.
 
 - Server cost (US$6/month is about 22-24% of NT$10,000 per year): look at cheaper options at the server step
 - BTC/TWD has about 3x the BTC/USDT volume on MAX: measure real spreads during paper trading
@@ -91,4 +139,5 @@ cd trading_bot
 pip install -r requirements.txt
 python -m pytest -q tests      # look-ahead + kill switch tests
 python -m bot.exam             # downloads data if needed, writes reports/exam_report.md
+python -m multi.exam           # US stocks + crypto: all 6 strategies, writes reports/multi/ (about 10 s once data is cached)
 ```

@@ -1,0 +1,484 @@
+{
+  "id": "c4_dip_buying",
+  "name": "C4 Dip buying",
+  "universe": [
+    "SPY",
+    "QQQ"
+  ],
+  "rules": "C4 Short-term dip buying (SPY, QQQ).\n\nWHEN     Every US trading day, at the close.\nBUY      A fund whose 2-day RSI is below X (tuned: 5/10/15), meaning two sharp down days,\n         while its close is above its 200-day average (only dips inside an uptrend).\n         Half of equity per fund, so at most 2 positions.\nSELL     When the close is back above the 5-day average, or after 10 trading days held.\nSTOP     Trailing: highest close since entry - 3 x ATR(20).",
+  "grid": {
+    "X": [
+      5,
+      10,
+      15
+    ]
+  },
+  "fixed": {
+    "trend": 200,
+    "exit_sma": 5,
+    "max_days": 10,
+    "rsi_days": 2,
+    "stop_atr": 3.0
+  },
+  "tests": {
+    "1_walk_forward": true,
+    "2_beat_buy_and_hold": false,
+    "3_stress": true,
+    "4_plateau": false,
+    "5_random": false
+  },
+  "passed": false,
+  "strategy": {
+    "total_return": 0.3703353035209327,
+    "cagr": 0.046031543989151213,
+    "sharpe": 0.4371054207145518,
+    "max_drawdown": 0.06784994328767324,
+    "years": 7.000684462696783
+  },
+  "buy_and_hold": {
+    "total_return": 1.9597005507421703,
+    "cagr": 0.1676549598893804,
+    "sharpe": 0.7026329273212045,
+    "max_drawdown": 0.30675229349692956,
+    "years": 7.000684462696783
+  },
+  "brake_hit": false,
+  "kill_switch_events": [
+    {
+      "time": "2020-10-28",
+      "reasons": [
+        "today's loss 3.7% reached the 3% limit"
+      ],
+      "off_until": [
+        "Taiwan midnight"
+      ]
+    }
+  ],
+  "stress": {
+    "total_return": 0.3430744335421787,
+    "cagr": 0.043033416556513604,
+    "sharpe": 0.3590285474792875,
+    "max_drawdown": 0.08351529941691527,
+    "years": 7.000684462696783
+  },
+  "stress_brake_hit": false,
+  "stress_kill_switch_events": [
+    {
+      "time": "2018-10-10",
+      "reasons": [
+        "today's loss 3.0% reached the 3% limit"
+      ],
+      "off_until": [
+        "Taiwan midnight"
+      ]
+    },
+    {
+      "time": "2019-05-13",
+      "reasons": [
+        "today's loss 3.1% reached the 3% limit"
+      ],
+      "off_until": [
+        "Taiwan midnight"
+      ]
+    }
+  ],
+  "sharpe_wins": 5,
+  "dd_wins": 14,
+  "periods": 14,
+  "per_fold": [
+    {
+      "period": "2018-07-01 .. 2018-12-31",
+      "settings": {
+        "X": 15
+      },
+      "train_sharpe": -0.051706248334343084,
+      "trades_opened": 11,
+      "strategy_return": 0.01368893578598751,
+      "strategy_sharpe": 0.12936803804808228,
+      "strategy_max_dd": 0.045846517614105076,
+      "bh_return": -0.07556141061953126,
+      "bh_sharpe": -0.749017428511444,
+      "bh_max_dd": 0.20808940714011803
+    },
+    {
+      "period": "2019-01-01 .. 2019-06-30",
+      "settings": {
+        "X": 15
+      },
+      "train_sharpe": 0.17288715693314025,
+      "trades_opened": 11,
+      "strategy_return": -0.032935360680031445,
+      "strategy_sharpe": -1.323137737038902,
+      "strategy_max_dd": 0.06784994328767324,
+      "bh_return": 0.19757559924936619,
+      "bh_sharpe": 2.4261974881199615,
+      "bh_max_dd": 0.08759950057635679
+    },
+    {
+      "period": "2019-07-01 .. 2019-12-31",
+      "settings": {
+        "X": 5
+      },
+      "train_sharpe": 0.31232839357060915,
+      "trades_opened": 5,
+      "strategy_return": 0.03810367511527257,
+      "strategy_sharpe": 1.1379646574169606,
+      "strategy_max_dd": 0.020599913340770826,
+      "bh_return": 0.12530960838725091,
+      "bh_sharpe": 1.665878195181739,
+      "bh_max_dd": 0.06698089302419252
+    },
+    {
+      "period": "2020-01-01 .. 2020-06-30",
+      "settings": {
+        "X": 15
+      },
+      "train_sharpe": 0.29131250878651477,
+      "trades_opened": 10,
+      "strategy_return": 0.027787597025695332,
+      "strategy_sharpe": 0.6923177563146555,
+      "strategy_max_dd": 0.05593743461157774,
+      "bh_return": 0.06679331933482402,
+      "bh_sharpe": 0.5052828654382688,
+      "bh_max_dd": 0.30675229349692956
+    },
+    {
+      "period": "2020-07-01 .. 2020-12-31",
+      "settings": {
+        "X": 15
+      },
+      "train_sharpe": 0.27775481209663144,
+      "trades_opened": 12,
+      "strategy_return": 0.03368516989358272,
+      "strategy_sharpe": 0.8632963680696235,
+      "strategy_max_dd": 0.04148274404965124,
+      "bh_return": 0.24596379515211453,
+      "bh_sharpe": 2.3233428248290533,
+      "bh_max_dd": 0.11134753349495852
+    },
+    {
+      "period": "2021-01-01 .. 2021-06-30",
+      "settings": {
+        "X": 5
+      },
+      "train_sharpe": 0.2447325509052081,
+      "trades_opened": 6,
+      "strategy_return": 0.03935881529778551,
+      "strategy_sharpe": 1.5866156936360984,
+      "strategy_max_dd": 0.01915342592387137,
+      "bh_return": 0.14226089794700125,
+      "bh_sharpe": 1.7138684782145566,
+      "bh_max_dd": 0.06925434024634991
+    },
+    {
+      "period": "2021-07-01 .. 2021-12-31",
+      "settings": {
+        "X": 5
+      },
+      "train_sharpe": 0.6446281899409716,
+      "trades_opened": 7,
+      "strategy_return": 0.024278050532199558,
+      "strategy_sharpe": 1.246937037912961,
+      "strategy_max_dd": 0.014138670149307475,
+      "bh_return": 0.12113975182565562,
+      "bh_sharpe": 1.7240219236184084,
+      "bh_max_dd": 0.0630737254211039
+    },
+    {
+      "period": "2022-01-01 .. 2022-06-30",
+      "settings": {
+        "X": 5
+      },
+      "train_sharpe": 0.8789327461903341,
+      "trades_opened": 3,
+      "strategy_return": 0.009123331114335498,
+      "strategy_sharpe": 0.45751436010296437,
+      "strategy_max_dd": 0.01977016336103188,
+      "bh_return": -0.24718002606683998,
+      "bh_sharpe": -1.821276298492007,
+      "bh_max_dd": 0.2775497268561341
+    },
+    {
+      "period": "2022-07-01 .. 2022-12-31",
+      "settings": {
+        "X": 5
+      },
+      "train_sharpe": 0.789634477626147,
+      "trades_opened": 0,
+      "strategy_return": 0.01637014311494811,
+      "strategy_sharpe": 0.0,
+      "strategy_max_dd": 0.0,
+      "bh_return": -0.011559861708744235,
+      "bh_sharpe": -0.0817188144298142,
+      "bh_max_dd": 0.18967109764749635
+    },
+    {
+      "period": "2023-01-01 .. 2023-06-30",
+      "settings": {
+        "X": 5
+      },
+      "train_sharpe": 0.7555407716745468,
+      "trades_opened": 3,
+      "strategy_return": 0.03852750800055005,
+      "strategy_sharpe": 0.8103175877158795,
+      "strategy_max_dd": 0.007027860846630762,
+      "bh_return": 0.2753404281705172,
+      "bh_sharpe": 2.7417910628536477,
+      "bh_max_dd": 0.07419405256640588
+    },
+    {
+      "period": "2023-07-01 .. 2023-12-31",
+      "settings": {
+        "X": 5
+      },
+      "train_sharpe": 1.1385366382017683,
+      "trades_opened": 6,
+      "strategy_return": 0.027758245275078863,
+      "strategy_sharpe": 0.08642071459734717,
+      "strategy_max_dd": 0.01859488197860526,
+      "bh_return": 0.09664955114011398,
+      "bh_sharpe": 1.050230566276256,
+      "bh_max_dd": 0.09933024444306071
+    },
+    {
+      "period": "2024-01-01 .. 2024-06-30",
+      "settings": {
+        "X": 5
+      },
+      "train_sharpe": 0.8165926430196515,
+      "trades_opened": 4,
+      "strategy_return": 0.03584981898738948,
+      "strategy_sharpe": 0.515329343226694,
+      "strategy_max_dd": 0.01615716958046365,
+      "bh_return": 0.1629286387809168,
+      "bh_sharpe": 2.0426575801135205,
+      "bh_max_dd": 0.060970204977777054
+    },
+    {
+      "period": "2024-07-01 .. 2024-12-31",
+      "settings": {
+        "X": 5
+      },
+      "train_sharpe": 0.5782670507797225,
+      "trades_opened": 7,
+      "strategy_return": 0.0610213301668141,
+      "strategy_sharpe": 2.3960163932719456,
+      "strategy_max_dd": 0.008873026032888753,
+      "bh_return": 0.07690944176245829,
+      "bh_sharpe": 0.6767055755462538,
+      "bh_max_dd": 0.10720005914296893
+    },
+    {
+      "period": "2025-01-01 .. 2025-06-30",
+      "settings": {
+        "X": 5
+      },
+      "train_sharpe": 0.7344170960548029,
+      "trades_opened": 3,
+      "strategy_return": -0.010479375546752157,
+      "strategy_sharpe": -1.4663278199889187,
+      "strategy_max_dd": 0.031874385203871536,
+      "bh_return": 0.07081937558076468,
+      "bh_sharpe": 0.48830556781622114,
+      "bh_max_dd": 0.20802598068469547
+    }
+  ],
+  "plateau": [
+    {
+      "setting": "X",
+      "change": "tuned value x0.8",
+      "unchanged_whole_number": false,
+      "return": 0.3568053742477695,
+      "sharpe": 0.4191591718618231,
+      "max_dd": 0.0688729697978625,
+      "brake_hit": false,
+      "ok": true
+    },
+    {
+      "setting": "X",
+      "change": "tuned value x1.2",
+      "unchanged_whole_number": false,
+      "return": 0.3674325559983438,
+      "sharpe": 0.3923184820756346,
+      "max_dd": 0.0742020692148152,
+      "brake_hit": false,
+      "ok": true
+    },
+    {
+      "setting": "trend",
+      "change": "200 -> 160",
+      "unchanged_whole_number": false,
+      "return": 0.3579213916897439,
+      "sharpe": 0.42311678159269506,
+      "max_dd": 0.06784994328767235,
+      "brake_hit": false,
+      "ok": true
+    },
+    {
+      "setting": "trend",
+      "change": "200 -> 240",
+      "unchanged_whole_number": false,
+      "return": 0.3278993707522808,
+      "sharpe": 0.3362741614549921,
+      "max_dd": 0.06784994328767235,
+      "brake_hit": false,
+      "ok": true
+    },
+    {
+      "setting": "exit_sma",
+      "change": "5 -> 4",
+      "unchanged_whole_number": false,
+      "return": 0.28591867882004696,
+      "sharpe": 0.2710309272094239,
+      "max_dd": 0.06749604638537499,
+      "brake_hit": false,
+      "ok": false
+    },
+    {
+      "setting": "exit_sma",
+      "change": "5 -> 6",
+      "unchanged_whole_number": false,
+      "return": 0.27473472962103296,
+      "sharpe": 0.22133097526913195,
+      "max_dd": 0.07328555610538812,
+      "brake_hit": false,
+      "ok": false
+    },
+    {
+      "setting": "max_days",
+      "change": "10 -> 8",
+      "unchanged_whole_number": false,
+      "return": 0.3703353035209327,
+      "sharpe": 0.4371054207145518,
+      "max_dd": 0.06784994328767324,
+      "brake_hit": false,
+      "ok": true
+    },
+    {
+      "setting": "max_days",
+      "change": "10 -> 12",
+      "unchanged_whole_number": false,
+      "return": 0.3703353035209327,
+      "sharpe": 0.4371054207145518,
+      "max_dd": 0.06784994328767324,
+      "brake_hit": false,
+      "ok": true
+    },
+    {
+      "setting": "rsi_days",
+      "change": "2 -> 2",
+      "unchanged_whole_number": true,
+      "return": 0.3703353035209327,
+      "sharpe": 0.4371054207145518,
+      "max_dd": 0.06784994328767324,
+      "brake_hit": false,
+      "ok": true
+    },
+    {
+      "setting": "rsi_days",
+      "change": "2 -> 2",
+      "unchanged_whole_number": true,
+      "return": 0.3703353035209327,
+      "sharpe": 0.4371054207145518,
+      "max_dd": 0.06784994328767324,
+      "brake_hit": false,
+      "ok": true
+    },
+    {
+      "setting": "stop_atr",
+      "change": "3 -> 2.4",
+      "unchanged_whole_number": false,
+      "return": 0.3785221041758704,
+      "sharpe": 0.4711219647707573,
+      "max_dd": 0.05790048750811949,
+      "brake_hit": false,
+      "ok": true
+    },
+    {
+      "setting": "stop_atr",
+      "change": "3 -> 3.6",
+      "unchanged_whole_number": false,
+      "return": 0.36447777082697885,
+      "sharpe": 0.41042216805405574,
+      "max_dd": 0.08039131595692284,
+      "brake_hit": false,
+      "ok": true
+    },
+    {
+      "setting": "stops.atr_days",
+      "change": "20 -> 16",
+      "unchanged_whole_number": false,
+      "return": 0.37496790646460876,
+      "sharpe": 0.4463876989158149,
+      "max_dd": 0.06501649853642877,
+      "brake_hit": false,
+      "ok": true
+    },
+    {
+      "setting": "stops.atr_days",
+      "change": "20 -> 24",
+      "unchanged_whole_number": false,
+      "return": 0.37414721983124544,
+      "sharpe": 0.44640966032084345,
+      "max_dd": 0.06431863531349158,
+      "brake_hit": false,
+      "ok": true
+    }
+  ],
+  "random": {
+    "score": 0.16305612214373422,
+    "percentile": 0.885,
+    "random_median": 0.046005497543361626,
+    "random_95th": 0.19620728824421044
+  },
+  "crashes": {
+    "Covid crash (2020-02-01 .. 2020-04-30)": {
+      "strategy_return": 0.002651657464302737,
+      "strategy_max_dd": 0.05593743461157774,
+      "bh_return": -0.044552634184275686,
+      "bh_max_dd": 0.30675229349692956
+    },
+    "2022 bear market (2022-01-01 .. 2022-12-31)": {
+      "strategy_return": 0.02564282446531041,
+      "strategy_max_dd": 0.01977016336103188,
+      "bh_return": -0.25588252085708785,
+      "bh_max_dd": 0.29631016394486565
+    }
+  },
+  "trade_summary": {
+    "count": 88,
+    "win_rate": 0.6704545454545454,
+    "avg_days_held": 4.1477272727272725,
+    "by_asset": {
+      "QQQ": {
+        "count": 41,
+        "sum": 1147.1
+      },
+      "SPY": {
+        "count": 47,
+        "sum": 607.23
+      }
+    },
+    "by_exit": {
+      "kill switch": {
+        "count": 2,
+        "sum": -386.28
+      },
+      "stop": {
+        "count": 10,
+        "sum": -2012.41
+      },
+      "stop (gap)": {
+        "count": 1,
+        "sum": -276.2
+      },
+      "strategy": {
+        "count": 75,
+        "sum": 4429.23
+      }
+    },
+    "orders": 176,
+    "cost_paid_estimate": 488.9895681705087
+  },
+  "time_in_market_share": 0.14274540477121628
+}

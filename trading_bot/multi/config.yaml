@@ -1,0 +1,39 @@
+# US stocks + crypto research settings (rules fixed in multi/PLAN.md before any data was loaded).
+# Percent strings become fractions ("15%" -> 0.15).
+status: RESEARCH ONLY. No trading unless a strategy passes all 5 tests AND the hold-out, then 30 days of paper trading, then you type "go live".
+
+money:
+  start_equity: 10000        # NT$10,000. Results are USD returns applied to it; NT$/US$ moves are ignored (ESTIMATE)
+
+costs:                       # charged on every fill, each way
+  stock_per_fill: 0.05%      # SPY/QQQ: commission-free broker + spread/slippage (ESTIMATE)
+  crypto_per_fill: 0.26%     # BTC/ETH: MAX starter taker fee 0.16% + 0.10% slippage (ESTIMATE)
+  cash_fund_fee_per_year: 0.10%   # T-bill fund fee (ESTIMATE); cash earns the 3-month T-bill rate minus this
+
+min_rebalance_share: 2%      # skip a rebalance smaller than 2% of equity (saves costs)
+
+stops:                       # every position: highest close since entry - 3 x ATR(20 days)
+  atr_multiple: 3
+  atr_days: 20
+
+kill_switch:                 # unchanged from your original rules; checked every day; nothing overrides it
+  max_drawdown_from_peak: 15%     # stays off until you restart it by hand
+  max_loss_today: 3%
+  max_losses_in_a_row_today: 3
+  max_open_positions: 3
+  every_order_needs_a_stop: yes
+  max_data_age_in_bars: 2         # 2 daily bars
+
+exam:
+  train_months: 36
+  test_months: 6
+  first_test_day: "2018-07-01"
+  test_end: "2025-07-01"          # exclusive: test months are 2018-07-01 .. 2025-06-30
+  holdout_start: "2025-07-01"     # used only once, only for the selected strategy
+  stress_cost_multiplier: 2
+  stress_delay_days: 1
+  parameter_wiggle: 20%
+  plateau_min_sharpe_kept: 70%
+  random_strategies: 1000
+  random_seed: 7
+  must_rank_in_top: 5%

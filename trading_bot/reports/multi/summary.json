@@ -1,0 +1,352 @@
+{
+  "run_at": "2026-12-06T03:15:15+00:00",
+  "data": {
+    "prices": "Yahoo Finance daily (dividend/split adjusted), see data/multi/manifest.json",
+    "cash": "FRED DTB3 3-month T-bill rate",
+    "first_day": "1993-01-29",
+    "last_day": "2026-12-04"
+  },
+  "test_span": [
+    "2018-07-01",
+    "2025-06-30"
+  ],
+  "costs_ESTIMATES": {
+    "stock_per_fill": 0.0005,
+    "crypto_per_fill": 0.0026,
+    "cash_fund_fee_per_year": 0.001
+  },
+  "start_equity_ntd": 10000.0,
+  "results": [
+    {
+      "id": "c1_trend",
+      "name": "C1 Trend filter",
+      "universe": [
+        "SPY",
+        "QQQ",
+        "BTC",
+        "ETH"
+      ],
+      "tests": {
+        "1_walk_forward": false,
+        "2_beat_buy_and_hold": false,
+        "3_stress": false,
+        "4_plateau": false,
+        "5_random": false
+      },
+      "passed": false,
+      "strategy": {
+        "total_return": 0.22446630154001035,
+        "cagr": 0.02934890186809702,
+        "sharpe": 0.09789610567584729,
+        "max_drawdown": 0.1754360444627826,
+        "years": 7.000684462696783
+      },
+      "buy_and_hold": {
+        "total_return": 7.612567839056085,
+        "cagr": 0.3601202861563184,
+        "sharpe": 0.9175885872715072,
+        "max_drawdown": 0.5638766175530081,
+        "years": 7.000684462696783
+      },
+      "sharpe_wins": 4,
+      "dd_wins": 13,
+      "periods": 14,
+      "brake_hit": true,
+      "stress": {
+        "total_return": 0.2874413862923457,
+        "cagr": 0.036749464419924216,
+        "sharpe": 0.19451665814448468,
+        "max_drawdown": 0.18721035706364864,
+        "years": 7.000684462696783
+      },
+      "random": {
+        "score": 0.08842671053332822,
+        "percentile": 0.241,
+        "random_median": 0.20674563881851435,
+        "random_95th": 0.4847143256181696
+      }
+    },
+    {
+      "id": "c2_dual_momentum",
+      "name": "C2 Dual momentum",
+      "universe": [
+        "SPY",
+        "QQQ",
+        "BTC",
+        "ETH"
+      ],
+      "tests": {
+        "1_walk_forward": false,
+        "2_beat_buy_and_hold": false,
+        "3_stress": false,
+        "4_plateau": false,
+        "5_random": false
+      },
+      "passed": false,
+      "strategy": {
+        "total_return": 0.024033509774429085,
+        "cagr": 0.003398179118921929,
+        "sharpe": -0.4981832511832324,
+        "max_drawdown": 0.1519042727427271,
+        "years": 7.000684462696783
+      },
+      "buy_and_hold": {
+        "total_return": 7.612567839056085,
+        "cagr": 0.3601202861563184,
+        "sharpe": 0.9175885872715072,
+        "max_drawdown": 0.5638766175530081,
+        "years": 7.000684462696783
+      },
+      "sharpe_wins": 4,
+      "dd_wins": 14,
+      "periods": 14,
+      "brake_hit": true,
+      "stress": {
+        "total_return": 0.03755587810003136,
+        "cagr": 0.005280209353373699,
+        "sharpe": -0.4854038057562477,
+        "max_drawdown": 0.15201106650117102,
+        "years": 7.000684462696783
+      },
+      "random": {
+        "score": -0.1393242753001596,
+        "percentile": 0.075,
+        "random_median": 0.028630781272015987,
+        "random_95th": 0.2430753544211151
+      }
+    },
+    {
+      "id": "c3_trend_vol_target",
+      "name": "C3 Trend + volatility target",
+      "universe": [
+        "SPY",
+        "QQQ",
+        "BTC",
+        "ETH"
+      ],
+      "tests": {
+        "1_walk_forward": true,
+        "2_beat_buy_and_hold": false,
+        "3_stress": false,
+        "4_plateau": true,
+        "5_random": false
+      },
+      "passed": false,
+      "strategy": {
+        "total_return": 0.6870974940424526,
+        "cagr": 0.07756983306985221,
+        "sharpe": 0.6733403514241948,
+        "max_drawdown": 0.10818006346959874,
+        "years": 7.000684462696783
+      },
+      "buy_and_hold": {
+        "total_return": 7.612567839056085,
+        "cagr": 0.3601202861563184,
+        "sharpe": 0.9175885872715072,
+        "max_drawdown": 0.5638766175530081,
+        "years": 7.000684462696783
+      },
+      "sharpe_wins": 2,
+      "dd_wins": 14,
+      "periods": 14,
+      "brake_hit": false,
+      "stress": {
+        "total_return": 0.31959921217540366,
+        "cagr": 0.04040953703592276,
+        "sharpe": 0.27589763078936863,
+        "max_drawdown": 0.15543190885442304,
+        "years": 7.000684462696783
+      },
+      "random": {
+        "score": 0.34625509809691485,
+        "percentile": 0.237,
+        "random_median": 0.505516451724876,
+        "random_95th": 0.829905537563055
+      }
+    },
+    {
+      "id": "c4_dip_buying",
+      "name": "C4 Dip buying",
+      "universe": [
+        "SPY",
+        "QQQ"
+      ],
+      "tests": {
+        "1_walk_forward": true,
+        "2_beat_buy_and_hold": false,
+        "3_stress": true,
+        "4_plateau": false,
+        "5_random": false
+      },
+      "passed": false,
+      "strategy": {
+        "total_return": 0.3703353035209327,
+        "cagr": 0.046031543989151213,
+        "sharpe": 0.4371054207145518,
+        "max_drawdown": 0.06784994328767324,
+        "years": 7.000684462696783
+      },
+      "buy_and_hold": {
+        "total_return": 1.9597005507421703,
+        "cagr": 0.1676549598893804,
+        "sharpe": 0.7026329273212045,
+        "max_drawdown": 0.30675229349692956,
+        "years": 7.000684462696783
+      },
+      "sharpe_wins": 5,
+      "dd_wins": 14,
+      "periods": 14,
+      "brake_hit": false,
+      "stress": {
+        "total_return": 0.3430744335421787,
+        "cagr": 0.043033416556513604,
+        "sharpe": 0.3590285474792875,
+        "max_drawdown": 0.08351529941691527,
+        "years": 7.000684462696783
+      },
+      "random": {
+        "score": 0.16305612214373422,
+        "percentile": 0.885,
+        "random_median": 0.046005497543361626,
+        "random_95th": 0.19620728824421044
+      }
+    },
+    {
+      "id": "c5_breakout",
+      "name": "C5 Breakout",
+      "universe": [
+        "SPY",
+        "QQQ",
+        "BTC",
+        "ETH"
+      ],
+      "tests": {
+        "1_walk_forward": true,
+        "2_beat_buy_and_hold": false,
+        "3_stress": true,
+        "4_plateau": true,
+        "5_random": true
+      },
+      "passed": false,
+      "strategy": {
+        "total_return": 2.3431109137682027,
+        "cagr": 0.18815024710889094,
+        "sharpe": 1.1949611143784415,
+        "max_drawdown": 0.14708044568578715,
+        "years": 7.000684462696783
+      },
+      "buy_and_hold": {
+        "total_return": 7.612567839056085,
+        "cagr": 0.3601202861563184,
+        "sharpe": 0.9175885872715072,
+        "max_drawdown": 0.5638766175530081,
+        "years": 7.000684462696783
+      },
+      "sharpe_wins": 6,
+      "dd_wins": 14,
+      "periods": 14,
+      "brake_hit": false,
+      "stress": {
+        "total_return": 2.271361500219418,
+        "cagr": 0.18447380054872675,
+        "sharpe": 1.152059358312605,
+        "max_drawdown": 0.12910034401989112,
+        "years": 7.000684462696783
+      },
+      "random": {
+        "score": 1.185564298214074,
+        "percentile": 0.96,
+        "random_median": 0.6422222832113191,
+        "random_95th": 1.1474790847562253
+      }
+    },
+    {
+      "id": "c6_crypto_trend",
+      "name": "C6 Crypto trend",
+      "universe": [
+        "BTC",
+        "ETH"
+      ],
+      "tests": {
+        "1_walk_forward": false,
+        "2_beat_buy_and_hold": false,
+        "3_stress": false,
+        "4_plateau": true,
+        "5_random": false
+      },
+      "passed": false,
+      "strategy": {
+        "total_return": 0.580194316773778,
+        "cagr": 0.06754069190887102,
+        "sharpe": 0.49626350188371204,
+        "max_drawdown": 0.15459756822603454,
+        "years": 7.000684462696783
+      },
+      "buy_and_hold": {
+        "total_return": 11.433840069276574,
+        "cagr": 0.43336532394060145,
+        "sharpe": 0.8358505031052149,
+        "max_drawdown": 0.7627476688498623,
+        "years": 7.000684462696783
+      },
+      "sharpe_wins": 2,
+      "dd_wins": 14,
+      "periods": 14,
+      "brake_hit": true,
+      "stress": {
+        "total_return": 0.6548499789681919,
+        "cagr": 0.0746033180944865,
+        "sharpe": 0.5630199277103703,
+        "max_drawdown": 0.15453770436416714,
+        "years": 7.000684462696783
+      },
+      "random": {
+        "score": 0.313922499689212,
+        "percentile": 0.616,
+        "random_median": 0.2471391416428551,
+        "random_95th": 0.6038173318555005
+      }
+    }
+  ],
+  "references": {
+    "Buy and hold SPY+QQQ+BTC+ETH": {
+      "total_return": 7.612567839056085,
+      "cagr": 0.3601202861563184,
+      "sharpe": 0.9175885872715072,
+      "max_drawdown": 0.5638766175530081,
+      "years": 7.000684462696783
+    },
+    "Buy and hold SPY only": {
+      "total_return": 1.5502004744402962,
+      "cagr": 0.14307931870817558,
+      "sharpe": 0.6467324208646876,
+      "max_drawdown": 0.33554358853148314,
+      "years": 7.000684462696783
+    },
+    "Buy and hold QQQ only": {
+      "total_return": 2.374427206477427,
+      "cagr": 0.18973373024740758,
+      "sharpe": 0.7295218123150149,
+      "max_drawdown": 0.349804453735303,
+      "years": 7.000684462696783
+    },
+    "Buy and hold BTC only": {
+      "total_return": 15.705103088827954,
+      "cagr": 0.4951186445592022,
+      "sharpe": 0.9157515067976737,
+      "max_drawdown": 0.7663456370856909,
+      "years": 7.000684462696783
+    },
+    "Buy and hold ETH only": {
+      "total_return": 4.450768467938635,
+      "cagr": 0.27408370572446406,
+      "sharpe": 0.6846186864217833,
+      "max_drawdown": 0.8317206441875455,
+      "years": 7.000684462696783
+    }
+  },
+  "selected": null,
+  "holdout": null,
+  "trade": false,
+  "seconds": 9.9
+}

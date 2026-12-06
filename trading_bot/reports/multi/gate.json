@@ -1,0 +1,7 @@
+{
+  "trade": false,
+  "strategy": null,
+  "run_at": "2026-12-06T03:15:15+00:00",
+  "next_step": "no trading",
+  "report": "reports/multi/SUMMARY.md"
+}

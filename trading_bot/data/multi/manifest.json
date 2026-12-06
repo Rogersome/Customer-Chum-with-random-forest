@@ -1,0 +1,42 @@
+{
+  "SPY.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=0&period2=9999999999&interval=1d&events=div%2Csplit&includeAdjustedClose=true",
+    "downloaded_utc": "2026-12-06T02:59:34+00:00",
+    "rows": 8521,
+    "first": "1993-01-29",
+    "last": "2026-12-04",
+    "sha256": "062361ee1b8f0b6113580070b44a89967816217ac7427e3d5a74ecf32bd822e2"
+  },
+  "QQQ.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/QQQ?period1=0&period2=9999999999&interval=1d&events=div%2Csplit&includeAdjustedClose=true",
+    "downloaded_utc": "2026-12-06T02:59:35+00:00",
+    "rows": 6979,
+    "first": "1999-03-10",
+    "last": "2026-12-04",
+    "sha256": "d976ed7e6f8e2e9f2b936f53c13e7225a131e9378b0a11cc57765e9a88cfb876"
+  },
+  "BTC.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/BTC-USD?period1=0&period2=9999999999&interval=1d&events=div%2Csplit&includeAdjustedClose=true",
+    "downloaded_utc": "2026-12-06T02:59:36+00:00",
+    "rows": 4462,
+    "first": "2014-09-17",
+    "last": "2026-12-04",
+    "sha256": "96300d27aaa96ced051510a1d2d7a16f27dbd2daa8eb25e0abd88d0dcea2c0ea"
+  },
+  "ETH.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/ETH-USD?period1=0&period2=9999999999&interval=1d&events=div%2Csplit&includeAdjustedClose=true",
+    "downloaded_utc": "2026-12-06T02:59:36+00:00",
+    "rows": 3313,
+    "first": "2017-11-09",
+    "last": "2026-12-04",
+    "sha256": "2e3f602844f9ddcf585e2997da71f48ec5181992f821d60e1013eda79d5034be"
+  },
+  "DTB3.csv": {
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3",
+    "downloaded_utc": "2026-12-06T03:03:54+00:00",
+    "rows": 18221,
+    "first": "1954-01-04",
+    "last": "2026-12-03",
+    "sha256": "886eef06395922acdadd204e220c49e14e2cd205fb4e65bed08f7f57870ac545"
+  }
+}
