@@ -1,0 +1,15 @@
+# downloaded prices (re-download with tools/get_data.py or freqtrade download-data)
+user_data/data/
+# freqtrade working files
+user_data/backtest_results/
+user_data/hyperopt_results/
+user_data/logs/
+user_data/plot/
+user_data/freqaimodels/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+__pycache__/
+# secrets: never commit keys or tokens
+.env
+user_data/config-private.json

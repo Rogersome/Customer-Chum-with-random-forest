@@ -2,7 +2,13 @@
 
 Read this first in every new session.
 
-## Status (2026-12-06)
+## Status (2026-12-07)
+
+**FOCUS MOVED to `freqtrade_bot/` on 2026-12-07.** You said: "forget about those rules, focus on this one"
+(freqtrade). The rules below (5-test exam, 15% kill switch, MAX only) no longer gate anything; they are kept
+as history. Freqtrade work: `freqtrade_bot/README.md` and `freqtrade_bot/results/SUMMARY.md`. Paper trading only.
+
+## Earlier status (2026-12-06)
 
 **US stocks + crypto research (2026-12-06): NO TRADING.** None of the 6 pre-registered strategies passed all
 5 tests (`reports/multi/SUMMARY.md`, gate `reports/multi/gate.json` says trade=false). Closest: C5 Breakout, 4/5.

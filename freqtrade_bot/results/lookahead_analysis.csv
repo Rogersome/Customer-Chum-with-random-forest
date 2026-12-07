@@ -1,0 +1,6 @@
+filename,strategy,has_bias,total_signals,biased_entry_signals,biased_exit_signals,biased_indicators
+DailyTrend.py,DailyTrend,False,20,0,0,
+DonchianBreakout.py,DonchianBreakout,False,20,0,0,
+EmaCross.py,EmaCross,False,20,0,0,
+RsiDip.py,RsiDip,False,20,0,0,
+BollingerReversion.py,BollingerReversion,False,20,0,0,

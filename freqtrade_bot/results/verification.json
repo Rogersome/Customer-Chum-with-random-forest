@@ -1,0 +1,52 @@
+[
+ {
+  "strategy": "DailyTrend",
+  "trades": 315,
+  "entry_price_mismatches": 0,
+  "exit_price_mismatches": 0,
+  "final_from_trades": 18460.18,
+  "final_freqtrade": 18460.18,
+  "worst_drop_rebuilt": 0.6166,
+  "worst_drop_freqtrade_wallet": 0.616
+ },
+ {
+  "strategy": "DonchianBreakout",
+  "trades": 1191,
+  "entry_price_mismatches": 0,
+  "exit_price_mismatches": 0,
+  "final_from_trades": 4377.11,
+  "final_freqtrade": 4377.11,
+  "worst_drop_rebuilt": 0.5478,
+  "worst_drop_freqtrade_wallet": 0.5559
+ },
+ {
+  "strategy": "EmaCross",
+  "trades": 393,
+  "entry_price_mismatches": 0,
+  "exit_price_mismatches": 0,
+  "final_from_trades": 32869.47,
+  "final_freqtrade": 32869.47,
+  "worst_drop_rebuilt": 0.5733,
+  "worst_drop_freqtrade_wallet": 0.5823
+ },
+ {
+  "strategy": "RsiDip",
+  "trades": 245,
+  "entry_price_mismatches": 0,
+  "exit_price_mismatches": 0,
+  "final_from_trades": 245.03,
+  "final_freqtrade": 245.03,
+  "worst_drop_rebuilt": 0.2896,
+  "worst_drop_freqtrade_wallet": 0.2966
+ },
+ {
+  "strategy": "BollingerReversion",
+  "trades": 980,
+  "entry_price_mismatches": 0,
+  "exit_price_mismatches": 0,
+  "final_from_trades": 12.36,
+  "final_freqtrade": 12.36,
+  "worst_drop_rebuilt": 0.9657,
+  "worst_drop_freqtrade_wallet": 0.9661
+ }
+]

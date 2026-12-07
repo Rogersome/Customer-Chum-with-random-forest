@@ -1,0 +1,1397 @@
+[
+ {
+  "strategy": "DailyTrend",
+  "setting": "(as written)",
+  "value": "",
+  "total_trades": 315,
+  "profit_total": 60.53393528106666,
+  "profit_total_abs": 18160.180584319998,
+  "cagr": 0.5858187953722906,
+  "market_change": 14.810847909274264,
+  "winrate": 0.23492063492063492,
+  "holding_avg": "16 days, 21:57:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 00:00:00",
+  "starting_balance": 300,
+  "final_balance": 18460.180584320005,
+  "profit_factor": 1.7848497301009885,
+  "max_consecutive_losses": 22,
+  "worst_drop": 0.6159581809730594,
+  "sharpe": 1.1876141546812693,
+  "low_balance": 167.63640382163197,
+  "low_date": "2019-01-16 00:00:00",
+  "closed_trade_drawdown": 0.28632368356249394,
+  "per_pair": {
+   "SOL/USDT": {
+    "trades": 33,
+    "profit_abs": 9450.435711749999
+   },
+   "BTC/USDT": {
+    "trades": 86,
+    "profit_abs": 5763.604156510001
+   },
+   "ETH/USDT": {
+    "trades": 67,
+    "profit_abs": 5120.49499804
+   },
+   "BNB/USDT": {
+    "trades": 83,
+    "profit_abs": 1070.5745002900003
+   },
+   "XRP/USDT": {
+    "trades": 46,
+    "profit_abs": -3244.9287822700003
+   }
+  }
+ },
+ {
+  "strategy": "DailyTrend",
+  "setting": "sma_len",
+  "value": "50 -> 30",
+  "total_trades": 491,
+  "profit_total": 14.624143488233331,
+  "profit_total_abs": 4387.243046469999,
+  "cagr": 0.36025473165142397,
+  "market_change": 14.810847909274264,
+  "winrate": 0.2158859470468432,
+  "holding_avg": "10 days, 19:04:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 00:00:00",
+  "starting_balance": 300,
+  "final_balance": 4687.243046470004,
+  "profit_factor": 1.3027276242188779,
+  "max_consecutive_losses": 29,
+  "worst_drop": 0.6329979237678217,
+  "sharpe": 0.8656098253950951,
+  "low_balance": 159.59630918,
+  "low_date": "2019-01-17 00:00:00",
+  "closed_trade_drawdown": 0.5459878707676279,
+  "per_pair": {
+   "BNB/USDT": {
+    "trades": 134,
+    "profit_abs": 3119.0859111900004
+   },
+   "ETH/USDT": {
+    "trades": 105,
+    "profit_abs": 1497.4503554500002
+   },
+   "BTC/USDT": {
+    "trades": 132,
+    "profit_abs": 908.8438508899999
+   },
+   "SOL/USDT": {
+    "trades": 55,
+    "profit_abs": -284.6388290300001
+   },
+   "XRP/USDT": {
+    "trades": 65,
+    "profit_abs": -853.49824203
+   }
+  }
+ },
+ {
+  "strategy": "DailyTrend",
+  "setting": "sma_len",
+  "value": "50 -> 40",
+  "total_trades": 408,
+  "profit_total": 25.283757301999998,
+  "profit_total_abs": 7585.127190599999,
+  "cagr": 0.44179658399248734,
+  "market_change": 14.810847909274264,
+  "winrate": 0.2181372549019608,
+  "holding_avg": "13 days, 1:21:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 00:00:00",
+  "starting_balance": 300,
+  "final_balance": 7885.127190599997,
+  "profit_factor": 1.4673427712241045,
+  "max_consecutive_losses": 25,
+  "worst_drop": 0.656554885735184,
+  "sharpe": 0.9747800322579167,
+  "low_balance": 153.05078852067004,
+  "low_date": "2019-01-30 00:00:00",
+  "closed_trade_drawdown": 0.5905481985378478,
+  "per_pair": {
+   "BTC/USDT": {
+    "trades": 104,
+    "profit_abs": 3290.06748736
+   },
+   "ETH/USDT": {
+    "trades": 81,
+    "profit_abs": 2813.63444071
+   },
+   "BNB/USDT": {
+    "trades": 107,
+    "profit_abs": 2097.21341892
+   },
+   "SOL/USDT": {
+    "trades": 58,
+    "profit_abs": 398.10594823
+   },
+   "XRP/USDT": {
+    "trades": 58,
+    "profit_abs": -1013.8941046199997
+   }
+  }
+ },
+ {
+  "strategy": "DailyTrend",
+  "setting": "sma_len",
+  "value": "50 -> 60",
+  "total_trades": 283,
+  "profit_total": 36.3906057267,
+  "profit_total_abs": 10917.18171801,
+  "cagr": 0.4998143610637955,
+  "market_change": 14.810847909274264,
+  "winrate": 0.22968197879858657,
+  "holding_avg": "18 days, 22:33:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 00:00:00",
+  "starting_balance": 300,
+  "final_balance": 11217.181718010006,
+  "profit_factor": 1.686681524281788,
+  "max_consecutive_losses": 26,
+  "worst_drop": 0.6202933002041592,
+  "sharpe": 1.056817719994166,
+  "low_balance": 187.04429886440403,
+  "low_date": "2019-01-16 00:00:00",
+  "closed_trade_drawdown": 0.3693411003614507,
+  "per_pair": {
+   "SOL/USDT": {
+    "trades": 37,
+    "profit_abs": 5093.077208900002
+   },
+   "ETH/USDT": {
+    "trades": 72,
+    "profit_abs": 4558.341559920001
+   },
+   "BTC/USDT": {
+    "trades": 73,
+    "profit_abs": 3654.7871720800003
+   },
+   "BNB/USDT": {
+    "trades": 60,
+    "profit_abs": 620.3229533699997
+   },
+   "XRP/USDT": {
+    "trades": 41,
+    "profit_abs": -3009.34717626
+   }
+  }
+ },
+ {
+  "strategy": "DailyTrend",
+  "setting": "sma_len",
+  "value": "50 -> 70",
+  "total_trades": 281,
+  "profit_total": 19.011062753700003,
+  "profit_total_abs": 5703.31882611,
+  "cagr": 0.3984588121097672,
+  "market_change": 14.810847909274264,
+  "winrate": 0.20640569395017794,
+  "holding_avg": "19 days, 4:42:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 00:00:00",
+  "starting_balance": 300,
+  "final_balance": 6003.318826109997,
+  "profit_factor": 1.5627861776345084,
+  "max_consecutive_losses": 30,
+  "worst_drop": 0.7106519450206334,
+  "sharpe": 0.9174622602282251,
+  "low_balance": 178.55731115,
+  "low_date": "2019-01-12 00:00:00",
+  "closed_trade_drawdown": 0.3827269833469167,
+  "per_pair": {
+   "BNB/USDT": {
+    "trades": 70,
+    "profit_abs": 2373.8847780200003
+   },
+   "BTC/USDT": {
+    "trades": 70,
+    "profit_abs": 2197.2631487599997
+   },
+   "ETH/USDT": {
+    "trades": 66,
+    "profit_abs": 1670.01806003
+   },
+   "SOL/USDT": {
+    "trades": 34,
+    "profit_abs": 1544.6754630099997
+   },
+   "XRP/USDT": {
+    "trades": 41,
+    "profit_abs": -2082.52262371
+   }
+  }
+ },
+ {
+  "strategy": "EmaCross",
+  "setting": "(as written)",
+  "value": "",
+  "total_trades": 393,
+  "profit_total": 108.56489525593335,
+  "profit_total_abs": 32569.468576780004,
+  "cagr": 0.6916016103292424,
+  "market_change": 15.435537126690615,
+  "winrate": 0.3333333333333333,
+  "holding_avg": "9 days, 14:41:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 20:00:00",
+  "starting_balance": 300,
+  "final_balance": 32869.46857678001,
+  "profit_factor": 1.5912752767867067,
+  "max_consecutive_losses": 15,
+  "worst_drop": 0.5822812211446134,
+  "sharpe": 1.3666785552976553,
+  "low_balance": 233.66829200498,
+  "low_date": "2019-01-11 04:00:00",
+  "closed_trade_drawdown": 0.2830905035080359,
+  "per_pair": {
+   "XRP/USDT": {
+    "trades": 77,
+    "profit_abs": 15831.774577260006
+   },
+   "SOL/USDT": {
+    "trades": 50,
+    "profit_abs": 13988.97241231
+   },
+   "BTC/USDT": {
+    "trades": 88,
+    "profit_abs": 3594.2771173399997
+   },
+   "BNB/USDT": {
+    "trades": 94,
+    "profit_abs": 2275.07593764
+   },
+   "ETH/USDT": {
+    "trades": 84,
+    "profit_abs": -3120.6314677699993
+   }
+  }
+ },
+ {
+  "strategy": "EmaCross",
+  "setting": "fast",
+  "value": "20 -> 12",
+  "total_trades": 472,
+  "profit_total": 85.83733058993333,
+  "profit_total_abs": 25751.19917698,
+  "cagr": 0.6481517542772077,
+  "market_change": 15.435537126690615,
+  "winrate": 0.3072033898305085,
+  "holding_avg": "7 days, 15:13:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 20:00:00",
+  "starting_balance": 300,
+  "final_balance": 26051.199176979997,
+  "profit_factor": 1.5398155399207443,
+  "max_consecutive_losses": 19,
+  "worst_drop": 0.5591026374878262,
+  "sharpe": 1.326432306438905,
+  "low_balance": 198.59935722805005,
+  "low_date": "2019-01-17 12:00:00",
+  "closed_trade_drawdown": 0.2315291085357149,
+  "per_pair": {
+   "XRP/USDT": {
+    "trades": 84,
+    "profit_abs": 11011.09310471
+   },
+   "SOL/USDT": {
+    "trades": 55,
+    "profit_abs": 10386.345666220002
+   },
+   "BNB/USDT": {
+    "trades": 117,
+    "profit_abs": 2574.7573789100006
+   },
+   "BTC/USDT": {
+    "trades": 117,
+    "profit_abs": 1010.9489293899998
+   },
+   "ETH/USDT": {
+    "trades": 99,
+    "profit_abs": 768.0540977500006
+   }
+  }
+ },
+ {
+  "strategy": "EmaCross",
+  "setting": "fast",
+  "value": "20 -> 16",
+  "total_trades": 417,
+  "profit_total": 72.33274666786667,
+  "profit_total_abs": 21699.82400036,
+  "cagr": 0.6172630572274811,
+  "market_change": 15.435537126690615,
+  "winrate": 0.31654676258992803,
+  "holding_avg": "8 days, 19:42:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 20:00:00",
+  "starting_balance": 300,
+  "final_balance": 21999.82400036002,
+  "profit_factor": 1.5083677328834746,
+  "max_consecutive_losses": 14,
+  "worst_drop": 0.5677079720560403,
+  "sharpe": 1.2901471855654085,
+  "low_balance": 188.873107254304,
+  "low_date": "2019-02-03 20:00:00",
+  "closed_trade_drawdown": 0.29766008601990396,
+  "per_pair": {
+   "SOL/USDT": {
+    "trades": 47,
+    "profit_abs": 10374.25728006
+   },
+   "XRP/USDT": {
+    "trades": 77,
+    "profit_abs": 8837.533658850001
+   },
+   "BNB/USDT": {
+    "trades": 106,
+    "profit_abs": 1514.1356964799998
+   },
+   "BTC/USDT": {
+    "trades": 98,
+    "profit_abs": 1163.1368622200002
+   },
+   "ETH/USDT": {
+    "trades": 89,
+    "profit_abs": -189.23949724999966
+   }
+  }
+ },
+ {
+  "strategy": "EmaCross",
+  "setting": "fast",
+  "value": "20 -> 24",
+  "total_trades": 354,
+  "profit_total": 41.43795917873333,
+  "profit_total_abs": 12431.387753619998,
+  "cagr": 0.5212223527596926,
+  "market_change": 15.435537126690615,
+  "winrate": 0.3361581920903955,
+  "holding_avg": "10 days, 13:34:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 20:00:00",
+  "starting_balance": 300,
+  "final_balance": 12731.387753619994,
+  "profit_factor": 1.4611611403889624,
+  "max_consecutive_losses": 16,
+  "worst_drop": 0.6031066660633174,
+  "sharpe": 1.1610963898946989,
+  "low_balance": 235.20954837567402,
+  "low_date": "2019-02-03 20:00:00",
+  "closed_trade_drawdown": 0.521517847054959,
+  "per_pair": {
+   "SOL/USDT": {
+    "trades": 52,
+    "profit_abs": 5558.06202397
+   },
+   "BTC/USDT": {
+    "trades": 77,
+    "profit_abs": 3629.03551906
+   },
+   "BNB/USDT": {
+    "trades": 86,
+    "profit_abs": 2689.1750172800002
+   },
+   "ETH/USDT": {
+    "trades": 73,
+    "profit_abs": 575.1871177400001
+   },
+   "XRP/USDT": {
+    "trades": 66,
+    "profit_abs": -20.07192442999974
+   }
+  }
+ },
+ {
+  "strategy": "EmaCross",
+  "setting": "fast",
+  "value": "20 -> 28",
+  "total_trades": 335,
+  "profit_total": 121.88836678063335,
+  "profit_total_abs": 36566.51003419,
+  "cagr": 0.7134701801659908,
+  "market_change": 15.435537126690615,
+  "winrate": 0.35522388059701493,
+  "holding_avg": "11 days, 17:11:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 20:00:00",
+  "starting_balance": 300,
+  "final_balance": 36866.510034189996,
+  "profit_factor": 1.7042183808305136,
+  "max_consecutive_losses": 15,
+  "worst_drop": 0.4395927807830168,
+  "sharpe": 1.3838957670241765,
+  "low_balance": 235.765144620305,
+  "low_date": "2019-01-29 08:00:00",
+  "closed_trade_drawdown": 0.2694874697658206,
+  "per_pair": {
+   "XRP/USDT": {
+    "trades": 61,
+    "profit_abs": 16597.740031800004
+   },
+   "SOL/USDT": {
+    "trades": 50,
+    "profit_abs": 14831.05004715
+   },
+   "BTC/USDT": {
+    "trades": 80,
+    "profit_abs": 7538.57223886
+   },
+   "BNB/USDT": {
+    "trades": 77,
+    "profit_abs": 2173.51129131
+   },
+   "ETH/USDT": {
+    "trades": 67,
+    "profit_abs": -4574.363574929999
+   }
+  }
+ },
+ {
+  "strategy": "EmaCross",
+  "setting": "slow",
+  "value": "50 -> 30",
+  "total_trades": 481,
+  "profit_total": 106.24895839116667,
+  "profit_total_abs": 31874.68751735,
+  "cagr": 0.6875613699680243,
+  "market_change": 15.435537126690615,
+  "winrate": 0.3201663201663202,
+  "holding_avg": "7 days, 5:10:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 20:00:00",
+  "starting_balance": 300,
+  "final_balance": 32174.68751734996,
+  "profit_factor": 1.528035567680576,
+  "max_consecutive_losses": 16,
+  "worst_drop": 0.5092860060748199,
+  "sharpe": 1.4008969973203576,
+  "low_balance": 211.41165097425002,
+  "low_date": "2019-01-17 12:00:00",
+  "closed_trade_drawdown": 0.2560975767999458,
+  "per_pair": {
+   "SOL/USDT": {
+    "trades": 59,
+    "profit_abs": 15384.667723879998
+   },
+   "XRP/USDT": {
+    "trades": 77,
+    "profit_abs": 10464.54803665
+   },
+   "BNB/USDT": {
+    "trades": 110,
+    "profit_abs": 3665.878240290002
+   },
+   "BTC/USDT": {
+    "trades": 122,
+    "profit_abs": 1427.77696077
+   },
+   "ETH/USDT": {
+    "trades": 113,
+    "profit_abs": 931.8165557599998
+   }
+  }
+ },
+ {
+  "strategy": "EmaCross",
+  "setting": "slow",
+  "value": "50 -> 40",
+  "total_trades": 425,
+  "profit_total": 74.85435561253331,
+  "profit_total_abs": 22456.306683759994,
+  "cagr": 0.6233944975961605,
+  "market_change": 15.435537126690615,
+  "winrate": 0.32,
+  "holding_avg": "8 days, 12:27:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 20:00:00",
+  "starting_balance": 300,
+  "final_balance": 22756.306683759998,
+  "profit_factor": 1.5178062209790155,
+  "max_consecutive_losses": 18,
+  "worst_drop": 0.6072549390207149,
+  "sharpe": 1.2838482060303926,
+  "low_balance": 199.522765690524,
+  "low_date": "2019-02-03 20:00:00",
+  "closed_trade_drawdown": 0.27225385241429356,
+  "per_pair": {
+   "XRP/USDT": {
+    "trades": 70,
+    "profit_abs": 9755.141358879997
+   },
+   "SOL/USDT": {
+    "trades": 49,
+    "profit_abs": 8226.63058353
+   },
+   "BNB/USDT": {
+    "trades": 102,
+    "profit_abs": 2014.2452774800004
+   },
+   "BTC/USDT": {
+    "trades": 111,
+    "profit_abs": 1704.8119743500004
+   },
+   "ETH/USDT": {
+    "trades": 93,
+    "profit_abs": 755.477489520001
+   }
+  }
+ },
+ {
+  "strategy": "EmaCross",
+  "setting": "slow",
+  "value": "50 -> 60",
+  "total_trades": 357,
+  "profit_total": 47.515266689666674,
+  "profit_total_abs": 14254.580006900002,
+  "cagr": 0.5441818500351172,
+  "market_change": 15.435537126690615,
+  "winrate": 0.33053221288515405,
+  "holding_avg": "10 days, 19:28:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 20:00:00",
+  "starting_balance": 300,
+  "final_balance": 14554.580006899998,
+  "profit_factor": 1.479787176720518,
+  "max_consecutive_losses": 16,
+  "worst_drop": 0.5551546405479145,
+  "sharpe": 1.182692113839502,
+  "low_balance": 230.65720715874204,
+  "low_date": "2019-02-03 20:00:00",
+  "closed_trade_drawdown": 0.5041442710314736,
+  "per_pair": {
+   "SOL/USDT": {
+    "trades": 49,
+    "profit_abs": 5393.70218421
+   },
+   "BTC/USDT": {
+    "trades": 85,
+    "profit_abs": 4502.22322719
+   },
+   "ETH/USDT": {
+    "trades": 69,
+    "profit_abs": 3051.85244744
+   },
+   "BNB/USDT": {
+    "trades": 86,
+    "profit_abs": 2885.612461510001
+   },
+   "XRP/USDT": {
+    "trades": 68,
+    "profit_abs": -1578.8103134499997
+   }
+  }
+ },
+ {
+  "strategy": "EmaCross",
+  "setting": "slow",
+  "value": "50 -> 70",
+  "total_trades": 348,
+  "profit_total": 82.4388761262,
+  "profit_total_abs": 24731.66283786,
+  "cagr": 0.6408034950021151,
+  "market_change": 15.435537126690615,
+  "winrate": 0.3218390804597701,
+  "holding_avg": "11 days, 17:59:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 20:00:00",
+  "starting_balance": 300,
+  "final_balance": 25031.66283786,
+  "profit_factor": 1.630192806505628,
+  "max_consecutive_losses": 15,
+  "worst_drop": 0.4618022907734867,
+  "sharpe": 1.28813646961314,
+  "low_balance": 207.816318955401,
+  "low_date": "2019-01-29 08:00:00",
+  "closed_trade_drawdown": 0.26300547930487106,
+  "per_pair": {
+   "SOL/USDT": {
+    "trades": 48,
+    "profit_abs": 13050.70549349
+   },
+   "XRP/USDT": {
+    "trades": 63,
+    "profit_abs": 7522.73810868
+   },
+   "BTC/USDT": {
+    "trades": 83,
+    "profit_abs": 5040.13365455
+   },
+   "BNB/USDT": {
+    "trades": 85,
+    "profit_abs": -119.66914483999966
+   },
+   "ETH/USDT": {
+    "trades": 69,
+    "profit_abs": -762.2452740199996
+   }
+  }
+ },
+ {
+  "strategy": "EmaCross",
+  "setting": "trend",
+  "value": "200 -> 120",
+  "total_trades": 504,
+  "profit_total": 117.82063531986665,
+  "profit_total_abs": 35346.19059596,
+  "cagr": 0.7070265414200134,
+  "market_change": 15.435537126690615,
+  "winrate": 0.32341269841269843,
+  "holding_avg": "9 days, 12:45:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 20:00:00",
+  "starting_balance": 300,
+  "final_balance": 35646.19059596,
+  "profit_factor": 1.3987047754744726,
+  "max_consecutive_losses": 16,
+  "worst_drop": 0.4699662870637424,
+  "sharpe": 1.325603849325032,
+  "low_balance": 192.990314668426,
+  "low_date": "2019-01-11 04:00:00",
+  "closed_trade_drawdown": 0.40087793275051087,
+  "per_pair": {
+   "SOL/USDT": {
+    "trades": 64,
+    "profit_abs": 17779.93088413
+   },
+   "XRP/USDT": {
+    "trades": 88,
+    "profit_abs": 14508.48718228
+   },
+   "BTC/USDT": {
+    "trades": 120,
+    "profit_abs": 4993.597544009999
+   },
+   "BNB/USDT": {
+    "trades": 125,
+    "profit_abs": 4878.776220200001
+   },
+   "ETH/USDT": {
+    "trades": 107,
+    "profit_abs": -6814.60123466
+   }
+  }
+ },
+ {
+  "strategy": "EmaCross",
+  "setting": "trend",
+  "value": "200 -> 160",
+  "total_trades": 435,
+  "profit_total": 117.80201671316662,
+  "profit_total_abs": 35340.605013949986,
+  "cagr": 0.7069966003121004,
+  "market_change": 15.435537126690615,
+  "winrate": 0.32873563218390806,
+  "holding_avg": "9 days, 16:11:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 20:00:00",
+  "starting_balance": 300,
+  "final_balance": 35640.60501395001,
+  "profit_factor": 1.4919112841600284,
+  "max_consecutive_losses": 17,
+  "worst_drop": 0.5331052693648627,
+  "sharpe": 1.3603822516281345,
+  "low_balance": 227.18164505298202,
+  "low_date": "2019-01-11 04:00:00",
+  "closed_trade_drawdown": 0.3713189169500364,
+  "per_pair": {
+   "SOL/USDT": {
+    "trades": 56,
+    "profit_abs": 17970.980113110003
+   },
+   "XRP/USDT": {
+    "trades": 83,
+    "profit_abs": 13273.005498749999
+   },
+   "BNB/USDT": {
+    "trades": 108,
+    "profit_abs": 4193.64641707
+   },
+   "BTC/USDT": {
+    "trades": 100,
+    "profit_abs": 3469.0913477800004
+   },
+   "ETH/USDT": {
+    "trades": 88,
+    "profit_abs": -3566.1183627600003
+   }
+  }
+ },
+ {
+  "strategy": "EmaCross",
+  "setting": "trend",
+  "value": "200 -> 240",
+  "total_trades": 369,
+  "profit_total": 58.37721085849999,
+  "profit_total_abs": 17513.163257549997,
+  "cagr": 0.579498561749578,
+  "market_change": 15.435537126690615,
+  "winrate": 0.32791327913279134,
+  "holding_avg": "9 days, 15:11:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 20:00:00",
+  "starting_balance": 300,
+  "final_balance": 17813.16325755,
+  "profit_factor": 1.4522699760134261,
+  "max_consecutive_losses": 16,
+  "worst_drop": 0.5999415356507973,
+  "sharpe": 1.2639312377818703,
+  "low_balance": 248.65888327000002,
+  "low_date": "2018-06-13 16:00:00",
+  "closed_trade_drawdown": 0.3217134603025316,
+  "per_pair": {
+   "SOL/USDT": {
+    "trades": 48,
+    "profit_abs": 11677.740727380002
+   },
+   "BTC/USDT": {
+    "trades": 81,
+    "profit_abs": 5073.39382463
+   },
+   "BNB/USDT": {
+    "trades": 92,
+    "profit_abs": 3412.5536717200007
+   },
+   "ETH/USDT": {
+    "trades": 80,
+    "profit_abs": 273.95531002999996
+   },
+   "XRP/USDT": {
+    "trades": 68,
+    "profit_abs": -2924.4802762100003
+   }
+  }
+ },
+ {
+  "strategy": "EmaCross",
+  "setting": "trend",
+  "value": "200 -> 280",
+  "total_trades": 354,
+  "profit_total": 50.46389395726666,
+  "profit_total_abs": 15139.16818718,
+  "cagr": 0.554413406238115,
+  "market_change": 15.435537126690615,
+  "winrate": 0.3248587570621469,
+  "holding_avg": "9 days, 16:14:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 20:00:00",
+  "starting_balance": 300,
+  "final_balance": 15439.168187180014,
+  "profit_factor": 1.476009300670312,
+  "max_consecutive_losses": 15,
+  "worst_drop": 0.5629360673417513,
+  "sharpe": 1.2471938165172387,
+  "low_balance": 218.525495996109,
+  "low_date": "2019-02-03 20:00:00",
+  "closed_trade_drawdown": 0.2759711246213616,
+  "per_pair": {
+   "SOL/USDT": {
+    "trades": 44,
+    "profit_abs": 7117.97020007
+   },
+   "BTC/USDT": {
+    "trades": 74,
+    "profit_abs": 4257.155336309999
+   },
+   "ETH/USDT": {
+    "trades": 79,
+    "profit_abs": 3711.966883729999
+   },
+   "BNB/USDT": {
+    "trades": 92,
+    "profit_abs": 2561.84433278
+   },
+   "XRP/USDT": {
+    "trades": 65,
+    "profit_abs": -2509.768565710001
+   }
+  }
+ },
+ {
+  "strategy": "DonchianBreakout",
+  "setting": "(as written)",
+  "value": "",
+  "total_trades": 1191,
+  "profit_total": 13.590350392599998,
+  "profit_total_abs": 4077.1051177799995,
+  "cagr": 0.3498718624994728,
+  "market_change": 15.435537126690615,
+  "winrate": 0.37279596977329976,
+  "holding_avg": "2 days, 16:16:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 20:00:00",
+  "starting_balance": 300,
+  "final_balance": 4377.1051177800055,
+  "profit_factor": 1.166925207482553,
+  "max_consecutive_losses": 16,
+  "worst_drop": 0.5558917202604329,
+  "sharpe": 0.9343692326121783,
+  "low_balance": 298.5830241004,
+  "low_date": "2018-01-01 12:00:00",
+  "closed_trade_drawdown": 0.5236971253163735,
+  "per_pair": {
+   "BNB/USDT": {
+    "trades": 279,
+    "profit_abs": 1373.8296681599998
+   },
+   "BTC/USDT": {
+    "trades": 292,
+    "profit_abs": 1313.73613905
+   },
+   "SOL/USDT": {
+    "trades": 167,
+    "profit_abs": 801.1725203100001
+   },
+   "XRP/USDT": {
+    "trades": 169,
+    "profit_abs": 538.6863549099996
+   },
+   "ETH/USDT": {
+    "trades": 284,
+    "profit_abs": 49.68043535000001
+   }
+  }
+ },
+ {
+  "strategy": "DonchianBreakout",
+  "setting": "entry_window",
+  "value": "20 -> 12",
+  "total_trades": 1391,
+  "profit_total": 10.530616756166667,
+  "profit_total_abs": 3159.18502685,
+  "cagr": 0.31477652110917,
+  "market_change": 15.435537126690615,
+  "winrate": 0.35873472322070454,
+  "holding_avg": "2 days, 15:13:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 20:00:00",
+  "starting_balance": 300,
+  "final_balance": 3459.185026849995,
+  "profit_factor": 1.1284980292141442,
+  "max_consecutive_losses": 17,
+  "worst_drop": 0.5443991360549992,
+  "sharpe": 0.852382351335999,
+  "low_balance": 300.0,
+  "low_date": "2018-01-01 04:00:00",
+  "closed_trade_drawdown": 0.5228178765255556,
+  "per_pair": {
+   "ETH/USDT": {
+    "trades": 325,
+    "profit_abs": 1085.37830193
+   },
+   "BTC/USDT": {
+    "trades": 345,
+    "profit_abs": 1070.67087056
+   },
+   "BNB/USDT": {
+    "trades": 331,
+    "profit_abs": 1067.6298453500003
+   },
+   "SOL/USDT": {
+    "trades": 187,
+    "profit_abs": 98.69403433999997
+   },
+   "XRP/USDT": {
+    "trades": 203,
+    "profit_abs": -163.18802532999987
+   }
+  }
+ },
+ {
+  "strategy": "DonchianBreakout",
+  "setting": "entry_window",
+  "value": "20 -> 16",
+  "total_trades": 1294,
+  "profit_total": 10.938181501433332,
+  "profit_total_abs": 3281.4544504299997,
+  "cagr": 0.3198982661687091,
+  "market_change": 15.435537126690615,
+  "winrate": 0.35935085007727974,
+  "holding_avg": "2 days, 15:05:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 20:00:00",
+  "starting_balance": 300,
+  "final_balance": 3581.454450429999,
+  "profit_factor": 1.1340631444102058,
+  "max_consecutive_losses": 19,
+  "worst_drop": 0.588280653311399,
+  "sharpe": 0.8724565197830572,
+  "low_balance": 298.5830241004,
+  "low_date": "2018-01-01 12:00:00",
+  "closed_trade_drawdown": 0.5577232004791937,
+  "per_pair": {
+   "BNB/USDT": {
+    "trades": 303,
+    "profit_abs": 1100.3402645799997
+   },
+   "BTC/USDT": {
+    "trades": 322,
+    "profit_abs": 1000.52217963
+   },
+   "ETH/USDT": {
+    "trades": 307,
+    "profit_abs": 665.7584665699999
+   },
+   "SOL/USDT": {
+    "trades": 176,
+    "profit_abs": 430.6578281200003
+   },
+   "XRP/USDT": {
+    "trades": 186,
+    "profit_abs": 84.17571153000011
+   }
+  }
+ },
+ {
+  "strategy": "DonchianBreakout",
+  "setting": "entry_window",
+  "value": "20 -> 24",
+  "total_trades": 1117,
+  "profit_total": 19.165546335766667,
+  "profit_total_abs": 5749.66390073,
+  "cagr": 0.3996630709933833,
+  "market_change": 15.435537126690615,
+  "winrate": 0.37511190689346463,
+  "holding_avg": "2 days, 16:57:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 20:00:00",
+  "starting_balance": 300,
+  "final_balance": 6049.663900729996,
+  "profit_factor": 1.1876098372507558,
+  "max_consecutive_losses": 15,
+  "worst_drop": 0.5558195168686624,
+  "sharpe": 1.034222410717872,
+  "low_balance": 298.5830241004,
+  "low_date": "2018-01-01 12:00:00",
+  "closed_trade_drawdown": 0.5329622741483856,
+  "per_pair": {
+   "BTC/USDT": {
+    "trades": 279,
+    "profit_abs": 1533.4793345599999
+   },
+   "BNB/USDT": {
+    "trades": 267,
+    "profit_abs": 1486.2492173
+   },
+   "XRP/USDT": {
+    "trades": 154,
+    "profit_abs": 1304.40950781
+   },
+   "ETH/USDT": {
+    "trades": 268,
+    "profit_abs": 776.0116943900001
+   },
+   "SOL/USDT": {
+    "trades": 149,
+    "profit_abs": 649.5141466699998
+   }
+  }
+ },
+ {
+  "strategy": "DonchianBreakout",
+  "setting": "entry_window",
+  "value": "20 -> 28",
+  "total_trades": 1055,
+  "profit_total": 20.385500512900002,
+  "profit_total_abs": 6115.65015387,
+  "cagr": 0.40889538049052043,
+  "market_change": 15.435537126690615,
+  "winrate": 0.38388625592417064,
+  "holding_avg": "2 days, 17:10:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 20:00:00",
+  "starting_balance": 300,
+  "final_balance": 6415.650153870009,
+  "profit_factor": 1.2004416818849202,
+  "max_consecutive_losses": 14,
+  "worst_drop": 0.5657804889410584,
+  "sharpe": 1.0635702627177475,
+  "low_balance": 298.5830241004,
+  "low_date": "2018-01-01 12:00:00",
+  "closed_trade_drawdown": 0.5376544958392778,
+  "per_pair": {
+   "BTC/USDT": {
+    "trades": 254,
+    "profit_abs": 1658.6022230099998
+   },
+   "BNB/USDT": {
+    "trades": 253,
+    "profit_abs": 1555.7673804900005
+   },
+   "XRP/USDT": {
+    "trades": 146,
+    "profit_abs": 1242.0467053799998
+   },
+   "SOL/USDT": {
+    "trades": 145,
+    "profit_abs": 1059.57882241
+   },
+   "ETH/USDT": {
+    "trades": 257,
+    "profit_abs": 599.6550225800001
+   }
+  }
+ },
+ {
+  "strategy": "DonchianBreakout",
+  "setting": "exit_window",
+  "value": "10 -> 6",
+  "total_trades": 1552,
+  "profit_total": 8.046771999266667,
+  "profit_total_abs": 2414.0315997800003,
+  "cagr": 0.2795558292070126,
+  "market_change": 15.435537126690615,
+  "winrate": 0.34664948453608246,
+  "holding_avg": "1 day, 15:42:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 20:00:00",
+  "starting_balance": 300,
+  "final_balance": 2714.031599779996,
+  "profit_factor": 1.1229330112983114,
+  "max_consecutive_losses": 22,
+  "worst_drop": 0.5546985956840815,
+  "sharpe": 0.8324150037370918,
+  "low_balance": 298.5830241004,
+  "low_date": "2018-01-01 12:00:00",
+  "closed_trade_drawdown": 0.5409854172998375,
+  "per_pair": {
+   "SOL/USDT": {
+    "trades": 222,
+    "profit_abs": 693.38780051
+   },
+   "ETH/USDT": {
+    "trades": 362,
+    "profit_abs": 689.7256331499999
+   },
+   "BNB/USDT": {
+    "trades": 358,
+    "profit_abs": 592.0441888100004
+   },
+   "XRP/USDT": {
+    "trades": 219,
+    "profit_abs": 318.70526035000023
+   },
+   "BTC/USDT": {
+    "trades": 391,
+    "profit_abs": 120.16871695999993
+   }
+  }
+ },
+ {
+  "strategy": "DonchianBreakout",
+  "setting": "exit_window",
+  "value": "10 -> 8",
+  "total_trades": 1333,
+  "profit_total": 8.151793999866666,
+  "profit_total_abs": 2445.5381999599995,
+  "cagr": 0.28120992172870585,
+  "market_change": 15.435537126690615,
+  "winrate": 0.3623405851462866,
+  "holding_avg": "2 days, 4:54:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 20:00:00",
+  "starting_balance": 300,
+  "final_balance": 2745.5381999600017,
+  "profit_factor": 1.1324828463928476,
+  "max_consecutive_losses": 19,
+  "worst_drop": 0.6067636191536497,
+  "sharpe": 0.8155655161875888,
+  "low_balance": 298.5830241004,
+  "low_date": "2018-01-01 12:00:00",
+  "closed_trade_drawdown": 0.5908525314851288,
+  "per_pair": {
+   "BNB/USDT": {
+    "trades": 311,
+    "profit_abs": 953.1645777699998
+   },
+   "BTC/USDT": {
+    "trades": 326,
+    "profit_abs": 550.4446409
+   },
+   "SOL/USDT": {
+    "trades": 189,
+    "profit_abs": 466.31149869000006
+   },
+   "ETH/USDT": {
+    "trades": 316,
+    "profit_abs": 364.7505092500001
+   },
+   "XRP/USDT": {
+    "trades": 191,
+    "profit_abs": 110.86697334999982
+   }
+  }
+ },
+ {
+  "strategy": "DonchianBreakout",
+  "setting": "exit_window",
+  "value": "10 -> 12",
+  "total_trades": 1090,
+  "profit_total": 19.491085715633332,
+  "profit_total_abs": 5847.32571469,
+  "cagr": 0.40217418406660466,
+  "market_change": 15.435537126690615,
+  "winrate": 0.3761467889908257,
+  "holding_avg": "3 days, 2:38:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 20:00:00",
+  "starting_balance": 300,
+  "final_balance": 6147.32571469,
+  "profit_factor": 1.1757098105120203,
+  "max_consecutive_losses": 15,
+  "worst_drop": 0.5679150763718442,
+  "sharpe": 1.0141172157941118,
+  "low_balance": 298.5830241004,
+  "low_date": "2018-01-01 12:00:00",
+  "closed_trade_drawdown": 0.5492911223026602,
+  "per_pair": {
+   "BTC/USDT": {
+    "trades": 266,
+    "profit_abs": 1798.6543501999997
+   },
+   "SOL/USDT": {
+    "trades": 149,
+    "profit_abs": 1749.8323235800003
+   },
+   "BNB/USDT": {
+    "trades": 257,
+    "profit_abs": 1285.4175266800003
+   },
+   "ETH/USDT": {
+    "trades": 257,
+    "profit_abs": 569.04345203
+   },
+   "XRP/USDT": {
+    "trades": 161,
+    "profit_abs": 444.37806219999993
+   }
+  }
+ },
+ {
+  "strategy": "DonchianBreakout",
+  "setting": "exit_window",
+  "value": "10 -> 14",
+  "total_trades": 1020,
+  "profit_total": 28.97630224136667,
+  "profit_total_abs": 8692.890672410002,
+  "cagr": 0.4631676111112193,
+  "market_change": 15.435537126690615,
+  "winrate": 0.3656862745098039,
+  "holding_avg": "3 days, 11:12:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 20:00:00",
+  "starting_balance": 300,
+  "final_balance": 8992.890672409998,
+  "profit_factor": 1.2073919210118835,
+  "max_consecutive_losses": 19,
+  "worst_drop": 0.46013987321443467,
+  "sharpe": 1.0983891777118349,
+  "low_balance": 298.5830241004,
+  "low_date": "2018-01-01 12:00:00",
+  "closed_trade_drawdown": 0.3846003226237244,
+  "per_pair": {
+   "SOL/USDT": {
+    "trades": 135,
+    "profit_abs": 2492.53639294
+   },
+   "BTC/USDT": {
+    "trades": 250,
+    "profit_abs": 2212.0226461700004
+   },
+   "XRP/USDT": {
+    "trades": 154,
+    "profit_abs": 1654.4443152500003
+   },
+   "BNB/USDT": {
+    "trades": 243,
+    "profit_abs": 1179.32792733
+   },
+   "ETH/USDT": {
+    "trades": 238,
+    "profit_abs": 1154.5593907199993
+   }
+  }
+ },
+ {
+  "strategy": "DonchianBreakout",
+  "setting": "atr_mult",
+  "value": "3.0 -> 1.8",
+  "total_trades": 1565,
+  "profit_total": 1.001714552733334,
+  "profit_total_abs": 300.5143658200002,
+  "cagr": 0.08077576471200287,
+  "market_change": 15.435537126690615,
+  "winrate": 0.3539936102236422,
+  "holding_avg": "1 day, 15:16:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 20:00:00",
+  "starting_balance": 300,
+  "final_balance": 600.5143658200006,
+  "profit_factor": 1.031363854753611,
+  "max_consecutive_losses": 21,
+  "worst_drop": 0.7042154223677008,
+  "sharpe": 0.3907799154994574,
+  "low_balance": 298.5830241004,
+  "low_date": "2018-01-01 12:00:00",
+  "closed_trade_drawdown": 0.6921789641125665,
+  "per_pair": {
+   "BNB/USDT": {
+    "trades": 367,
+    "profit_abs": 428.41817139
+   },
+   "ETH/USDT": {
+    "trades": 346,
+    "profit_abs": 305.56129978999996
+   },
+   "BTC/USDT": {
+    "trades": 365,
+    "profit_abs": 295.22939495
+   },
+   "XRP/USDT": {
+    "trades": 245,
+    "profit_abs": -268.37024081000004
+   },
+   "SOL/USDT": {
+    "trades": 242,
+    "profit_abs": -460.32425950000004
+   }
+  }
+ },
+ {
+  "strategy": "DonchianBreakout",
+  "setting": "atr_mult",
+  "value": "3.0 -> 2.4",
+  "total_trades": 1299,
+  "profit_total": 3.1316632033999987,
+  "profit_total_abs": 939.4989610199996,
+  "cagr": 0.17209322792685988,
+  "market_change": 15.435537126690615,
+  "winrate": 0.36181678214010776,
+  "holding_avg": "2 days, 7:15:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 20:00:00",
+  "starting_balance": 300,
+  "final_balance": 1239.4989610199987,
+  "profit_factor": 1.089203058586846,
+  "max_consecutive_losses": 20,
+  "worst_drop": 0.6277120561837366,
+  "sharpe": 0.5975197755472728,
+  "low_balance": 298.5830241004,
+  "low_date": "2018-01-01 12:00:00",
+  "closed_trade_drawdown": 0.6121759692133063,
+  "per_pair": {
+   "BNB/USDT": {
+    "trades": 306,
+    "profit_abs": 494.8050632099999
+   },
+   "BTC/USDT": {
+    "trades": 313,
+    "profit_abs": 472.65152887999994
+   },
+   "ETH/USDT": {
+    "trades": 297,
+    "profit_abs": 107.55594434999992
+   },
+   "XRP/USDT": {
+    "trades": 193,
+    "profit_abs": 8.133353289999988
+   },
+   "SOL/USDT": {
+    "trades": 190,
+    "profit_abs": -143.64692871000005
+   }
+  }
+ },
+ {
+  "strategy": "DonchianBreakout",
+  "setting": "atr_mult",
+  "value": "3.0 -> 3.6",
+  "total_trades": 1155,
+  "profit_total": 28.809542414166668,
+  "profit_total_abs": 8642.86272425,
+  "cagr": 0.46225428735748775,
+  "market_change": 15.435537126690615,
+  "winrate": 0.3748917748917749,
+  "holding_avg": "2 days, 20:20:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 20:00:00",
+  "starting_balance": 300,
+  "final_balance": 8942.862724249992,
+  "profit_factor": 1.1963856418648866,
+  "max_consecutive_losses": 15,
+  "worst_drop": 0.5326293623193908,
+  "sharpe": 1.1072934136817347,
+  "low_balance": 298.5830241004,
+  "low_date": "2018-01-01 12:00:00",
+  "closed_trade_drawdown": 0.5041161107267104,
+  "per_pair": {
+   "XRP/USDT": {
+    "trades": 159,
+    "profit_abs": 3446.60592914
+   },
+   "BTC/USDT": {
+    "trades": 288,
+    "profit_abs": 1469.4448509000001
+   },
+   "BNB/USDT": {
+    "trades": 278,
+    "profit_abs": 1435.89329153
+   },
+   "SOL/USDT": {
+    "trades": 163,
+    "profit_abs": 1399.9452954599997
+   },
+   "ETH/USDT": {
+    "trades": 267,
+    "profit_abs": 890.9733572200001
+   }
+  }
+ },
+ {
+  "strategy": "DonchianBreakout",
+  "setting": "atr_mult",
+  "value": "3.0 -> 4.2",
+  "total_trades": 1149,
+  "profit_total": 23.677945841533333,
+  "profit_total_abs": 7103.38375246,
+  "cagr": 0.4316588905915102,
+  "market_change": 15.435537126690615,
+  "winrate": 0.3733681462140992,
+  "holding_avg": "2 days, 21:20:00",
+  "backtest_start": "2018-01-01 00:00:00",
+  "backtest_end": "2026-12-06 20:00:00",
+  "starting_balance": 300,
+  "final_balance": 7403.383752460005,
+  "profit_factor": 1.1813951364954995,
+  "max_consecutive_losses": 15,
+  "worst_drop": 0.5438680142567008,
+  "sharpe": 1.0474071619538299,
+  "low_balance": 298.5830241004,
+  "low_date": "2018-01-01 12:00:00",
+  "closed_trade_drawdown": 0.5209075570995089,
+  "per_pair": {
+   "XRP/USDT": {
+    "trades": 158,
+    "profit_abs": 2553.2769278300007
+   },
+   "SOL/USDT": {
+    "trades": 162,
+    "profit_abs": 1622.32353913
+   },
+   "BTC/USDT": {
+    "trades": 286,
+    "profit_abs": 1107.9816018400002
+   },
+   "BNB/USDT": {
+    "trades": 277,
+    "profit_abs": 1059.6271012099999
+   },
+   "ETH/USDT": {
+    "trades": 266,
+    "profit_abs": 760.1745824500002
+   }
+  }
+ }
+]
