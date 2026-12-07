@@ -2,7 +2,13 @@
 
 Read this first in every new session.
 
-## Status (2026-12-07)
+## Status (2026-12-08)
+
+**STOPPED by your decision on 2026-12-08.** Nothing runs here. api.binance.com and data.binance.vision were removed
+from the cloud environment's allowed hosts. On your computer: stop the bot with Ctrl+C; optionally delete the Telegram
+bot in @BotFather and delete user_data/config-private.json (it holds the token and is never committed).
+
+## Earlier status (2026-12-07)
 
 - Paper trading only. `dry_run: true`, no API keys anywhere. Nothing is running: this cloud server is temporary,
   and Binance's live API refuses it (HTTP 451, "restricted location"). The bot runs on your own computer.
